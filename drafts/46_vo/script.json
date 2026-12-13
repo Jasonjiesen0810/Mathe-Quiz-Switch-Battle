@@ -1,0 +1,70 @@
+{
+ "voice": "af_bella",
+ "modes": 1,
+ "duration": "auto",
+ "tail": 2.4,
+ "lines": [
+  {
+   "id": "a",
+   "at": 0.05,
+   "parts": [
+    {
+     "text": "A lobster keeps growing its whole life. Its shell doesn't.",
+     "mode": "story",
+     "pause": 0.5,
+     "gains": [
+      1.1
+     ]
+    },
+    {
+     "text": "So when the shell gets too tight, it does something dangerous.",
+     "mode": "story",
+     "pause": 0.5
+    },
+    {
+     "text": "It climbs out.",
+     "mode": "quote",
+     "pause": 0.6
+    },
+    {
+     "text": "For days, it's soft and exposed, until a bigger shell grows back.",
+     "mode": "story",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "at": "auto",
+   "gap": 0.7,
+   "parts": [
+    {
+     "text": "The lobster doesn't grow because it's comfortable.",
+     "mode": "quote",
+     "pause": 0.5
+    },
+    {
+     "text": "It grows because it's uncomfortable.",
+     "mode": "quote",
+     "pause": 0.8,
+     "gains": [
+      1.1
+     ]
+    },
+    {
+     "text": "That tight feeling in your life isn't a sign to stop.",
+     "mode": "normal",
+     "pause": 0.5
+    },
+    {
+     "text": "It's a sign you've outgrown your shell.",
+     "mode": "quote",
+     "pause": 1.0,
+     "gains": [
+      1.15
+     ]
+    }
+   ]
+  }
+ ]
+}

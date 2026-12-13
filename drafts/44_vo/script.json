@@ -1,0 +1,65 @@
+{
+ "voice": "af_bella",
+ "modes": 1,
+ "duration": "auto",
+ "tail": 2.4,
+ "lines": [
+  {
+   "id": "a",
+   "at": 0.05,
+   "parts": [
+    {
+     "text": "A domino can knock over another domino one and a half times its size.",
+     "mode": "story",
+     "pause": 0.5,
+     "gains": [
+      1.1
+     ]
+    },
+    {
+     "text": "That one can knock over the next. And the next.",
+     "mode": "story",
+     "pause": 0.5
+    },
+    {
+     "text": "A few steps later, a tiny push brings down something enormous.",
+     "mode": "story",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "at": "auto",
+   "gap": 0.7,
+   "parts": [
+    {
+     "text": "But nobody starts by pushing the big one.",
+     "mode": "quote",
+     "pause": 0.7,
+     "gains": [
+      1.1
+     ]
+    },
+    {
+     "text": "You don't need to change your whole life today.",
+     "mode": "quote",
+     "pause": 0.5
+    },
+    {
+     "text": "You need one small win that knocks over the next.",
+     "mode": "quote",
+     "pause": 0.6
+    },
+    {
+     "text": "Push the small one.",
+     "mode": "quote",
+     "pause": 1.0,
+     "gains": [
+      1.15
+     ]
+    }
+   ]
+  }
+ ]
+}

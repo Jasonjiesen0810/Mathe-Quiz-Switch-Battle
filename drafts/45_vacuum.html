@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vacuum Chamber</title></head>
+<body>
+<script src="45_vo/words.js"></script>
+<script>
+/* LAB – Fun Fact → Motivation. Fakt: Im Vakuum fallen Feder und Bowlingkugel gleich schnell (u. a. NASA-Vakuumkammer, Apollo 15). */
+const A=[0.05,4.84,8.75,11.45];
+const B=[14.65,16.13,19.66,21.48];
+const DUR=26.5;
+const D1=[1.2,2.15],D2=[A[1]+1.9,A[1]+2.7];
+window.VIDEO={DUR,theme:"lab",wordCaps:1,capHi:["vacuum","floats","stone","weight","resistance","fast"],hookFX:1,seed:451,audio:"45_vo/mix.wav",
+HEADS:[],
+LABELS:[{a:-1,b:A[1]-.2,text:"EXPERIMENT 02 · VACUUM CHAMBER",top:300}],
+SFX:[[D1[0]-.05,"switch",.8],[D1[1],"thud",1],[D2[1],"thud",.8],[A[3]+.2,"whoosh",.4],[B[0],"riser",.7],[B[1]+.2,"tick",.7],[B[1]+1,"tick",.7],[B[1]+1.9,"tick",.7],[B[2]+.1,"whoosh",1],[B[3]+.2,"whoosh",.8],[B[3]+.6,"shimmer",.8]],
+build(K){const {el,txt,C,scene,makeFig,label,GY}=K;const S=K.S={};
+ const feather=(p)=>{const g=el("g",{},p);el("path",{d:"M0,-70 Q8,-20 0,70",stroke:"#FFFFFF","stroke-width":3,fill:"none"},g);
+   for(let i=0;i<9;i++){const y=-60+i*13;el("path",{d:`M1,${y} q26,${-6} 34,${10-i}`,stroke:"#EDEDED","stroke-width":2,fill:"none",opacity:.85},g);el("path",{d:`M-1,${y} q-24,${-6} -30,${10-i}`,stroke:"#EDEDED","stroke-width":2,fill:"none",opacity:.85},g);}
+   g.setAttribute("filter","url(#glow)");return g;};
+ const ball=(p)=>{const g=el("g",{},p);el("circle",{r:46,fill:"#2A2A2A",stroke:"#8A8A8A","stroke-width":3},g);[[-12,-16],[6,-20],[-2,-2]].forEach(([x,y])=>el("circle",{cx:x,cy:y,r:6,fill:"#0E0E0E"},g));el("ellipse",{cx:-16,cy:-22,rx:14,ry:8,fill:"#fff",opacity:.18},g);return g;};
+ const chamber=(p,x,w)=>{const g=el("g",{},p);el("path",{d:`M${x},${GY} L${x},${700} Q${x},${640} ${x+60},${640} L${x+w-60},${640} Q${x+w},${640} ${x+w},${700} L${x+w},${GY}`,fill:"rgba(255,255,255,.04)",stroke:"rgba(255,255,255,.6)","stroke-width":3},g);
+   el("line",{x1:x+24,y1:700,x2:x+24,y2:GY-40,stroke:"#fff",opacity:.25,"stroke-width":6},g);el("rect",{x:x-30,y:GY-8,width:w+60,height:24,rx:4,fill:"#2A2A2A",stroke:"#8A8A8A","stroke-width":2},g);
+   el("rect",{x:x+w/2-50,y:612,width:100,height:30,rx:4,fill:"#2A2A2A",stroke:"#8A8A8A","stroke-width":2},g);
+   g.lab=label(g,x+w/2,600,"VACUUM",20,{fill:"#EDEDED"});return g;};
+ S.ex=el("g",{},scene);S.ch=chamber(S.ex,560,340);S.fIn=feather(S.ex);S.bIn=ball(S.ex);S.fOut=feather(S.ex);S.outL=label(S.ex,280,600,"AIR",20,{fill:"#EDEDED"});
+ S.air=[...Array(40)].map(()=>({c:el("circle",{r:3+Math.random()*3,fill:"#DDDDDD",opacity:0},S.ex),x:60+Math.random()*440,y:640+Math.random()*780,ph:Math.random()*6}));
+ S.arrows=[0,1,2].map(i=>el("path",{d:"M0,40 L0,-20 M-12,-6 L0,-20 L12,-6",stroke:"#DDDDDD","stroke-width":4,fill:"none","stroke-linecap":"round",opacity:0},S.ex));
+ S.fig=makeFig(S.ex);
+ /* Du + Widerstand */
+ S.you=el("g",{opacity:0},scene);S.f2=makeFig(S.you);
+ S.res=["DOUBTS","OPINIONS","WHAT WILL THEY THINK?"].map(l=>{const g=el("g",{},S.you);const w=l.length*17+60;el("rect",{x:-w/2,y:-30,width:w,height:60,rx:30,fill:"rgba(18,18,18,.9)",stroke:"#DDDDDD","stroke-width":2},g);label(g,0,8,l,20,{fill:"#EDEDED"});return g;});
+ S.wind=[...Array(22)].map(()=>({l:el("line",{stroke:"#DDDDDD","stroke-width":3,"stroke-linecap":"round",opacity:0},S.you),y:900+Math.random()*520,d:Math.random(),L:60+Math.random()*140}));
+},
+render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S,camFX}={...K,S:K.S};const sw=(a,b)=>t>=a&&t<b;
+ const sEx=t<B[0],sYou=t>=B[0];S.ex.setAttribute("opacity",sEx?1:0);S.you.setAttribute("opacity",sYou?1:0);
+ /* Fall im Vakuum (gleichzeitig) */
+ const drop=(d)=>{const u=P(t,d[0],d[1]);return u*u;};
+ let yIn=720;if(t>=D1[0]&&t<A[1])yIn=lerp(720,GY-56,drop(D1));if(t>=A[1])yIn=t<D2[0]?720:lerp(720,GY-56,drop(D2));
+ S.bIn.setAttribute("transform",`translate(780,${t<A[1]&&t<D1[0]?760:yIn+10})`);S.fIn.setAttribute("transform",`translate(660,${(t<A[1]&&t<D1[0]?760:yIn)}) rotate(${t>=D1[0]?8:0})`);
+ if(t<D1[0]){S.bIn.setAttribute("transform","translate(780,740)");S.fIn.setAttribute("transform","translate(660,740)");}
+ /* Feder draußen: schwebt */
+ const fo=sw(A[1],B[0]);const fy=lerp(700,1250,P(t,A[1],B[0]));S.fOut.setAttribute("opacity",fo?1:0);S.fOut.setAttribute("transform",`translate(${280+Math.sin(t*1.8)*70},${fy}) rotate(${Math.sin(t*1.8+1)*35})`);
+ S.outL.setAttribute("opacity",fo?1:0);
+ const airK=win(t,A[2],B[0],.5,.2);S.air.forEach(a=>{const x=a.x+Math.sin(t*1.3+a.ph)*16,y=a.y+Math.cos(t*1.1+a.ph)*14;a.c.setAttribute("cx",x);a.c.setAttribute("cy",y);
+   const near=Math.hypot(x-(280+Math.sin(t*1.8)*70),y-fy)<160;a.c.setAttribute("opacity",(airK*(near&&t>=A[3]?.95:.35)).toFixed(3));});
+ S.arrows.forEach((ar,i)=>{const k=win(t,A[3]+.2+i*.15,B[0],.3,.2);ar.setAttribute("opacity",k.toFixed(3));ar.setAttribute("transform",`translate(${280+Math.sin(t*1.8)*70+(i-1)*44},${fy+110-Math.sin(t*6+i)*6})`);});
+ S.fig.draw({x:t<A[1]?400:440,y:GY,look:1,droop:-.05});S.fig.shadow.setAttribute("opacity",.35);
+ /* Du */
+ const clear=eIO(P(t,B[2]+.1,B[2]+.9));const run=t>=B[3];
+ S.res.forEach((g,i)=>{const a=B[1]+.15+i*.85;const k=P(t,a,a+.35);const x=[700,820,640][i]-clear*900,y=[900,1060,1220][i];
+   g.setAttribute("opacity",(k*(1-clear)).toFixed(3));g.setAttribute("transform",`translate(${x+Math.sin(t*3+i)*6},${y}) scale(${(.8+.2*eOut(k)).toFixed(3)})`);});
+ S.wind.forEach(w=>{const k=(t*(run?2.2:1.1)+w.d)%1;const on=sw(B[1],B[2]+.6)||run;const x=run?lerp(1200,-200,k):lerp(1150,-100,k);w.l.setAttribute("x1",x);w.l.setAttribute("x2",x+w.L);w.l.setAttribute("y1",w.y);w.l.setAttribute("y2",w.y);w.l.setAttribute("opacity",on?(run?.55:.35*(1-clear)):0);});
+ let o={x:420,y:GY,look:1,droop:.1};
+ if(sw(B[1],B[2]+.6))o={x:420+Math.sin(t*2)*6,y:GY,ph:t*3,stride:.4,lean:.3,droop:.35,look:1};
+ if(run){const r=eOut(P(t,B[3],B[3]+.6));o={x:lerp(420,620,r),y:GY,run:1,ph:1+t*15,lean:.35,droop:-.15,col:"#FFFFFF"};}
+ S.f2.draw(o);S.f2.shadow.setAttribute("opacity",.35);S.f2.g.setAttribute("opacity",K.endFade.toFixed(3));
+ K.floorScroll=run?2:0;
+ /* Kamera */
+ const c=K.cam;
+ if(t<A[1]){c.sc=lerp(1.25,1.12,P(t,0,A[1]));c.cx=700;c.cy=1050;}
+ if(sw(A[1],A[2])){c.sc=1.0;c.cx=540;c.cy=1050;}
+ if(sw(A[2],B[0])){c.sc=lerp(1.0,1.35,eIO(P(t,A[2],B[0])));c.cx=lerp(540,300,eIO(P(t,A[2],B[0])));c.cy=lerp(1050,fy,eIO(P(t,A[2],B[0])));}
+ if(sYou){c.sc=run?1.05:1.1;c.cx=520;c.cy=1150;}
+ camFX.punch(t,c,[B[0],B[3]],.05,6);
+ camFX.shake(t,c,[D1[1]],12,6);camFX.shake(t,c,[B[2]+.2],8,6);
+ camFX.wipe(t,c,A[1],1);camFX.wipe(t,c,B[0],-1);
+ K.flash+=K.pulses(t,[B[3]+.6],8,.35,.3);
+},
+};
+</script>
+<script src="lib/core.js"></script>
+</body></html>

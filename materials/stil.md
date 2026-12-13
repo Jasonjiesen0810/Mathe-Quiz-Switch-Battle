@@ -205,3 +205,9 @@ Trick: Das Video startet wie ein ganz normales Fun-Fact-Video (Tier, Natur, Gesc
 Beispiel: Fakt über eine Schlange → "It isn't the bite that kills you." → Sprung: "It's the comfort zone that kills you. …"
 - Wenig Information, kurzer Fakt, schneller Kipppunkt, danach kurze, starke Motivationssätze.
 - Screenshots zur Animation folgen vom User – Details hier ergänzen, sobald sie da sind.
+### Umsetzung (ab Video 44)
+- Struktur: 1) Fun Fact / "Experiment" (8–12 s, echter, geprüfter Fakt, Quelle in der .txt), 2) letzter Fakt-Satz kippt, 3) 3–5 kurze Motivationssätze. Gesamt 25–30 s.
+- **Referenzen nie 1:1 kopieren** (Feedback 13.12.): nur das Prinzip übernehmen, Look bleibt unser eigener (monochrom, Apple-edel, Glow, Serifen-Betonung) – gern gemischt und mit neuen Ideen.
+- `theme:"lab"` = eigener dunkler Experiment-Raum (monochrome Gitterwand + Gitterboden mit Horizont-Nebel, Draufsicht über `K.labRoom.set(1)`), Label oben "EXPERIMENT 0X · …".
+- Einzelwort-Untertitel: `wordCaps:1`, Zeitstempel per `tools/words.py` (Whisper-venv) → `NN_vo/words.js`; Schlüsselwörter in `capHi` erscheinen kursiv-serif; `capTop` verschiebt die Position.
+- Kamera folgt Objekten über `c.cx/c.cy` + Ausgleich `c.dx/c.dy` (Zoom-Punkt ≠ Bildmitte!).

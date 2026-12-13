@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Domino Chain</title></head>
+<body>
+<script src="44_vo/words.js"></script>
+<script>
+/* LAB – Fun Fact → Motivation. Fakt: Ein Dominostein kann einen ca. 1,5-mal größeren umwerfen (L. Whitehead, Am. J. Physics, 1983). */
+const A=[0.05,4.44,7.5];
+const B=[12.57,15.55,18.19,21.78];
+const DUR=26.3;
+const N=9,H=[...Array(N)].map((_,k)=>40*Math.pow(1.5,k));
+const XS=(()=>{const x=[230];for(let k=0;k<N-1;k++)x.push(x[k]+H[k]*.18+H[k]*.62);return x;})();
+const TF=[1.5,2.15,A[1]+.25,A[1]+.85,A[1]+1.6,A[1]+2.45,A[2]+.2,A[2]+1.1,A[2]+2.2];
+const TF2=[B[3]+.45,B[3]+.7,B[3]+.95,B[3]+1.25,B[3]+1.6,B[3]+2.0,B[3]+2.5,B[3]+3.1,B[3]+3.8];
+window.VIDEO={DUR,theme:"lab",wordCaps:1,capHi:["enormous","big","small","win","push"],hookFX:1,seed:441,audio:"44_vo/mix.wav",
+HEADS:[],
+LABELS:[{a:-1,b:A[1]-.2,text:"EXPERIMENT 01 · DOMINO CHAIN",top:300}],
+SFX:[...TF.map((a,k)=>[a+.25*Math.sqrt(H[k]/40),k<6?"tick":"thud",k<6?.9:1]),[TF[8]+.9,"impact",1],[B[0],"whoosh",.6],[B[1]+.3,"thud",.5],[B[2],"riser",.6],...TF2.slice(0,8).map((a,k)=>[a+.2*Math.sqrt(H[k]/40),"tick",.8]),[TF2[8]+.7,"impact",.9]],
+build(K){const {el,txt,C,scene,makeFig,label,GY}=K;const S=K.S={};
+ const domino=(p,h,glow)=>{const g=el("g",{},p);const w=h*.18,d=h*.07;
+   g.side=el("path",{d:`M${w},0 L${w+d},${-d*.6} L${w+d},${-h-d*.6} L${w},${-h} Z`,fill:"#8A8A8A"},g);
+   g.topf=el("path",{d:`M0,${-h} L${d},${-h-d*.6} L${w+d},${-h-d*.6} L${w},${-h} Z`,fill:"#D4D4D4"},g);
+   g.face=el("rect",{x:0,y:-h,width:w,height:h,rx:Math.min(6,w*.12),fill:"#F2F2F2",stroke:"#BDBDBD","stroke-width":Math.max(1,h*.006)},g);
+   [.33,.66].forEach(f=>el("circle",{cx:w/2,cy:-h*f,r:w*.12,fill:"#2A2A2A"},g));el("line",{x1:w*.15,y1:-h/2,x2:w*.85,y2:-h/2,stroke:"#2A2A2A","stroke-width":Math.max(1,w*.05)},g);
+   g.w=w;g.h=h;return g;};
+ S.side=el("g",{},scene);S.ch=H.map(h=>domino(S.side,h));
+ S.ann=H.slice(1,6).map((h,k)=>label(S.side,0,0,"×1.5",Math.max(14,h*.16),{fill:"#E6E6E6"}));
+ S.dust=[...Array(16)].map(()=>({c:el("circle",{r:6,fill:"#E6E6E6",opacity:0},S.side),vx:(Math.random()-.5)*900,vy:-80-Math.random()*260}));
+ S.fig=makeFig(S.side);
+ /* Riesenstein (B0–B1) */
+ S.big=el("g",{opacity:0},scene);S.gd=domino(S.big,1100);S.gdL=label(S.big,0,0,"YOUR WHOLE LIFE",22,{fill:"#1A1A1A","font-weight":700});S.f2=makeFig(S.big);
+ /* Draufsicht (B2) */
+ S.top=el("g",{opacity:0},scene);
+ S.tops=H.map((h,k)=>el("rect",{rx:4,fill:k===0?"#FFFFFF":"#F2F2F2",stroke:"#BDBDBD","stroke-width":2},S.top));
+ S.swL=label(S.top,0,0,"SMALL WIN",22,{fill:"#FFFFFF"});
+},
+render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S,camFX}={...K,S:K.S};const sw=(a,b)=>t>=a&&t<b;
+ const sSide=t<B[0]||t>=B[3],sBig=sw(B[0],B[2]),sTop=sw(B[2],B[3]);
+ S.side.setAttribute("opacity",sSide?1:0);S.big.setAttribute("opacity",sBig?1:0);S.top.setAttribute("opacity",sTop?1:0);K.labRoom.set(sTop?1:0);
+ const tf=t>=B[3]?TF2:TF;const reset=t>=B[0]&&t<B[3]+.3;
+ /* Kette */
+ S.ch.forEach((g,k)=>{const d=.42*Math.sqrt(H[k]/40);let a=0;if(!reset||t>=B[3]){const u=P(t,tf[k],tf[k]+d);a=u*u*(k===N-1?88:74);}
+   if(t<B[3]&&t>=B[0])a=0;
+   g.setAttribute("transform",`translate(${XS[k]},${GY}) rotate(${a.toFixed(2)},${g.w},0)`);});
+ S.ann.forEach((l,k)=>{const kk=k+1;l.setAttribute("x",XS[kk]+H[kk]*.09);l.setAttribute("y",GY-H[kk]-18);l.setAttribute("opacity",(t<A[2]+.5&&t>=TF[kk-1]?.9:0));});
+ const imp=TF[8]+.42*Math.sqrt(H[8]/40);S.dust.forEach(d=>{const k=P(t,imp,imp+1.4);d.c.setAttribute("cx",XS[8]+H[8]+d.vx*eOut(k));d.c.setAttribute("cy",GY+d.vy*eOut(k)+k*k*200);d.c.setAttribute("opacity",(k>0&&k<1&&t<B[0]?(1-k)*.8:0).toFixed(3));});
+ /* Figur */
+ let o={x:150,y:GY,look:1,droop:.1};
+ if(t<TF[0])o={x:150,y:GY,look:1,point:eOut(P(t,.6,TF[0])),droop:.2};
+ if(sw(A[1],B[0]))o={x:150,y:GY,look:1,droop:-.1};
+ if(t>=B[3])o={x:150,y:GY,look:1,point:t<TF2[0]+.4?eOut(P(t,B[3],TF2[0])):0,droop:-.15};
+ S.fig.draw(o);S.fig.shadow.setAttribute("opacity",.35);
+ /* Riesenstein */
+ const strain=sw(B[0]+.3,B[2])?1:0;S.gd.setAttribute("transform",`translate(640,${GY}) rotate(${(strain*Math.sin(t*30)*.15).toFixed(3)},0,0)`);
+ S.gdL.setAttribute("x",640+S.gd.w/2);S.gdL.setAttribute("y",GY-520);S.gdL.setAttribute("opacity",sw(B[1],B[2])?P(t,B[1],B[1]+.4):0);
+ S.f2.draw({x:560,y:GY,lean:.35+.05*Math.sin(t*12),raise:.7,raiseL:.7,look:1,droop:.2});S.f2.shadow.setAttribute("opacity",.35);
+ /* Draufsicht */
+ let tx=160;S.tops.forEach((r,k)=>{const w=H[k]*.5,d=Math.max(10,H[k]*.12);r.setAttribute("x",tx);r.setAttribute("y",960-w/2);r.setAttribute("width",d);r.setAttribute("height",w);
+   r.setAttribute("filter",k===0?"url(#glowB)":"");r.setAttribute("opacity",(P(t,B[2]+k*.12,B[2]+k*.12+.3)).toFixed(3));tx+=d+Math.max(16,H[k]*.18);});
+ S.swL.setAttribute("x",165);S.swL.setAttribute("y",1060);S.swL.setAttribute("opacity",P(t,B[2]+.6,B[2]+1).toFixed(3));
+ /* Kamera: folgt der fallenden Front, zoomt mit der Größe heraus */
+ const c=K.cam;
+ const front=(()=>{let k=0;tf.forEach((a,i)=>{if(t>=a-.2)k=i;});return k;})();
+ if(sSide){const k=t<A[1]?1:front;const fx=XS[Math.min(N-1,k)]+H[Math.min(N-1,k)]*.5;const target=lerp(1.55,.42,Math.min(1,k/8));
+   const ks=t<B[3]?(t<A[1]?1:Math.min(N-1,front+.4)):Math.min(N-1,front+.4);
+   c.sc=t<A[1]?1.3:lerp(1.3,.42,Math.min(1,ks/8.2));c.cx=t<A[1]?400:fx;c.cy=t<A[1]?1280:GY-lerp(160,560,Math.min(1,ks/8.2));
+   if(t>=B[3]&&t<TF2[0]+.3){c.sc=1.3;c.cx=400;c.cy=1280;}
+   if(t>=A[1]&&!(t>=B[3]&&t<TF2[0]+.3)){const tx=c.cx,ty=c.cy;c.dx+=540-tx;c.dy+=1060-ty;}}
+ if(sBig){c.sc=lerp(.75,.85,P(t,B[0],B[2]));c.cx=600;c.cy=1050;}
+ if(sTop){c.sc=1.0;c.cx=lerp(420,640,P(t,B[2],B[3]));c.cy=980;}
+ camFX.punch(t,c,[B[0],B[2],B[3]],.04,6);
+ camFX.shake(t,c,[imp],22,4);camFX.shake(t,c,[TF2[8]+.6],16,4);camFX.shake(t,c,TF.slice(5,8).map((a,k)=>a+.42*Math.sqrt(H[k+5]/40)),6,8);
+ camFX.wipe(t,c,B[0],1);camFX.wipe(t,c,B[2],-1);camFX.wipe(t,c,B[3],1);
+ K.flash+=K.pulses(t,[imp,TF2[8]+.6],8,.35,.3);
+},
+};
+</script>
+<script src="lib/core.js"></script>
+</body></html>

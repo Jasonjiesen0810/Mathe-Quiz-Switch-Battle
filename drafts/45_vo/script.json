@@ -1,0 +1,70 @@
+{
+ "voice": "af_bella",
+ "modes": 1,
+ "duration": "auto",
+ "tail": 2.4,
+ "lines": [
+  {
+   "id": "a",
+   "at": 0.05,
+   "parts": [
+    {
+     "text": "In a vacuum chamber, a feather and a bowling ball hit the ground at the same time.",
+     "mode": "story",
+     "pause": 0.5,
+     "gains": [
+      1.1
+     ]
+    },
+    {
+     "text": "Out here, the feather floats. In there, it drops like a stone.",
+     "mode": "story",
+     "pause": 0.6
+    },
+    {
+     "text": "It was never the weight that slowed it down.",
+     "mode": "quote",
+     "pause": 0.5
+    },
+    {
+     "text": "It was the resistance around it.",
+     "mode": "quote",
+     "pause": 0.8,
+     "gains": [
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "at": "auto",
+   "gap": 0.7,
+   "parts": [
+    {
+     "text": "Same with you.",
+     "mode": "quote",
+     "pause": 0.6
+    },
+    {
+     "text": "The doubts. The opinions. The what will they think.",
+     "mode": "story",
+     "pause": 0.6
+    },
+    {
+     "text": "Remove the resistance.",
+     "mode": "quote",
+     "pause": 0.5
+    },
+    {
+     "text": "Then watch how fast you move.",
+     "mode": "quote",
+     "pause": 1.0,
+     "gains": [
+      1.15
+     ]
+    }
+   ]
+  }
+ ]
+}

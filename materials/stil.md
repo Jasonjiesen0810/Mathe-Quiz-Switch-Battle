@@ -198,3 +198,10 @@ Ziel: ruhig, selbstbewusst, kalt, leicht abgehoben, wie eine hochwertige Busines
 - Elemente: Glas-Panels (`K.glass`), Piktogramm-Büsten in Reihen (`K.bust`, eine hell, Rest grau), dünne leuchtende Linien-Icons, kleine gesperrte Labels, große Zahlen.
 - Figur: schlanke Strichfigur mit weißem Glow.
 - Übergänge per Wischen; Kamera ruhig, kleine Punches/Shakes nur auf dem Twist.
+
+## NEUES FORMAT: "FUN FACT → MOTIVATION" (Feedback 13.12.)
+Problem: 37–43 sind zu sachlich und gehen zu tief ins Thema ("wie ein Buch"). Leute wollen ein kurzes Motivationsvideo, keine Lektion.
+Trick: Das Video startet wie ein ganz normales Fun-Fact-Video (Tier, Natur, Geschichte, Wissenschaft). Der letzte Satz des Fakts kippt plötzlich in die Motivation.
+Beispiel: Fakt über eine Schlange → "It isn't the bite that kills you." → Sprung: "It's the comfort zone that kills you. …"
+- Wenig Information, kurzer Fakt, schneller Kipppunkt, danach kurze, starke Motivationssätze.
+- Screenshots zur Animation folgen vom User – Details hier ergänzen, sobald sie da sind.

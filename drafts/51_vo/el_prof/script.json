@@ -1,0 +1,15 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "speed": 1.15
+ },
+ "parts": [
+  "Diamonds form about a hundred and fifty kilometers underground.",
+  "At around forty-five thousand times the pressure of our air.",
+  "Over more than a billion years.",
+  "Same carbon as the graphite in your pencil."
+ ]
+}

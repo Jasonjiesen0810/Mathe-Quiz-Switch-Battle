@@ -1,0 +1,14 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "speed": 1.15
+ },
+ "parts": [
+  "Some bamboo grows ninety-one centimeters in a single day.",
+  "That's almost four centimeters every hour.",
+  "But first, it spends years underground, building roots."
+ ]
+}

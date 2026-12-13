@@ -225,3 +225,9 @@ Beispiel: Fakt über eine Schlange → "It isn't the bite that kills you." → S
 - Musik erst ab hier. Große laute Wort-Untertitel (`capLoud`), Rot nur sehr selten (`capRed`).
 - Referenzen nie kopieren – nur Prinzip übernehmen.
 Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `tools/assemble_split.py <config.json>`.
+### Feinschliff Format v2 (Feedback 13.12., nach Video 47)
+- Wissensteil **max. 5–6 Sekunden**: schnell gesprochen (Lehrer per `tools/retempo.py` auf ~6 s), Zahlen schlagen nacheinander ein (Rechentabelle), viel Neugier, dann sofort Übergang.
+- Übergangssatz wird **gesprochen** (Harry), schwarze Karte mit großem Text.
+- Untertitel im Roast: ganze Satzteile (max. 4 Wörter), neue Zeile unten, alte rutscht nach oben und wird dunkler – nie Einzelwort-Austausch, **nie Überlappungen** (Labels/Pillen nur im unteren Bereich, innerhalb des Bildes).
+- Mehr Kamerabewegung: ständige Fahrt/Zoom/Neigung, Punch auf jedem Satzteil, Shake auf geschrienen Sätzen.
+- Vorlagen: `drafts/lib/factov.js` (Teil-1-Overlay) + `drafts/lib/roast.js` (Teil 2), Szenen in `tools/blender/scenes.py`.

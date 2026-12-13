@@ -1,0 +1,15 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "speed": 1.15
+ },
+ "parts": [
+  "Fold a sheet of paper in half. Then again.",
+  "Seven folds: about one centimeter.",
+  "Twenty-three folds: taller than the Burj Khalifa.",
+  "Forty-two folds? It reaches the Moon."
+ ]
+}

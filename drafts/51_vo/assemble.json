@@ -1,0 +1,41 @@
+{
+ "nr": 51,
+ "name": "diamond-pressure",
+ "part1_dur": 6.7,
+ "part2_dur": 25.38,
+ "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_diamond/f_%04d.png",
+ "frames_fps": 24,
+ "overlay_html": "drafts/51a_fact-overlay.html",
+ "part2_html": "drafts/51b_motivation.html",
+ "voice1": "drafts/51_vo/el_prof/voice.wav",
+ "voice1_at": 0.15,
+ "voice2": "drafts/51_vo/part2_voice.wav",
+ "voice2_at": 0.0,
+ "sfx1": [
+  [
+   0.6,
+   "thud",
+   0.6
+  ],
+  [
+   2.1,
+   "thud",
+   0.8
+  ],
+  [
+   3.3,
+   "impact",
+   0.75
+  ],
+  [
+   3.4,
+   "shimmer",
+   0.9
+  ]
+ ],
+ "music": "s2_180db_130.mp3",
+ "music_offset": 0,
+ "music_vol": 0.38,
+ "music_from": 0.1,
+ "scene": "diamond"
+}

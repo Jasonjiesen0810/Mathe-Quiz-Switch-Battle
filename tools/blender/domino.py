@@ -11,7 +11,7 @@ N, H0, R = 8, 0.20, 1.5
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-sc.cycles.samples = 12 if TEST else 28; sc.cycles.use_denoising = True
+sc.cycles.samples = 12 if TEST else 20; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = 720, 1280
 sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = int(FPS * SECONDS)
 sc.render.image_settings.file_format = "PNG"
@@ -41,21 +41,22 @@ mTable.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.
 
 # Tisch
 bpy.ops.mesh.primitive_plane_add(size=60, location=(10, 0, 0)); table = bpy.context.object; table.data.materials.append(mTable)
-bpy.ops.rigidbody.world_add(); rw = sc.rigidbody_world; rw.time_scale = 0.45; rw.substeps_per_frame = 20; rw.solver_iterations = 30
+bpy.ops.rigidbody.world_add(); rw = sc.rigidbody_world; rw.time_scale = 0.62; rw.substeps_per_frame = 20; rw.solver_iterations = 30
 rw.point_cache.frame_start = 1; rw.point_cache.frame_end = sc.frame_end
 bpy.ops.rigidbody.object_add(); table.rigid_body.type = "PASSIVE"; table.rigid_body.friction = 0.6
 
 # Dominosteine (Höhe h, Breite .5h, Dicke .17h), Abstand .6h
 blocks, x = [], 0.0
 for k in range(N):
-    h = H0 * R ** k; t = 0.17 * h; wdt = 0.5 * h
+    h = H0 * R ** k; t = 0.12 * h; wdt = 0.5 * h
     bpy.ops.mesh.primitive_cube_add(size=1, location=(x + t / 2, 0, h / 2)); b = bpy.context.object
-    b.scale = (t, wdt, h); bpy.ops.object.transform_apply(scale=True)
+    b.scale = (t, wdt, h); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bev = b.modifiers.new("bev", "BEVEL"); bev.width = 0.004 * h / H0 * 0.6; bev.segments = 3
     b.data.materials.append(mBlock)
-    bpy.ops.rigidbody.object_add(); rb = b.rigid_body; rb.mass = 600 * t * wdt * h; rb.friction = 0.5; rb.restitution = 0.05
+    bpy.ops.rigidbody.object_add(); rb = b.rigid_body; rb.mass = 600 * t * wdt * h; rb.friction = 0.35; rb.restitution = 0.0
     rb.collision_shape = "BOX"; rb.use_margin = True; rb.collision_margin = 0.0005 * h / H0
-    blocks.append((b, h, x)); x += t + 0.6 * h
+    b.rotation_euler.y = math.radians(2.5)
+    blocks.append((b, h, x)); x += t + 0.5 * h
 
 # Schubser (Finger-Stab), kinematisch
 bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.25, location=(-0.12, 0, H0 * 0.85), rotation=(0, math.radians(90), 0)); pin = bpy.context.object
@@ -92,7 +93,7 @@ for f, s in zip(range(sc.frame_start, sc.frame_end + 1), smooth):
     i0 = int(s); fr = s - i0; i1 = min(N - 1, i0 + 1)
     h = blocks[i0][1] * (1 - fr) + blocks[i1][1] * fr; bx = blocks[i0][2] * (1 - fr) + blocks[i1][2] * fr
     tgt = Vector((bx + 0.1 * h, 0, h * 0.55))
-    cam.location = tgt + Vector((-0.9 * h - 0.1, -2.6 * h - 0.25, 0.35 * h + 0.05))
+    cam.location = tgt + Vector((-1.3 * h - 0.15, -3.3 * h - 0.3, 0.45 * h + 0.06))
     d = tgt - cam.location; cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     cam.data.dof.focus_distance = d.length
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cam.data.dof.keyframe_insert("focus_distance", frame=f)

@@ -1,0 +1,59 @@
+{
+ "voice": "bm_george",
+ "speed": 0.95,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "p",
+   "at": 0.3,
+   "parts": [
+    {
+     "text": "In 1983, a physicist named Lorne Whitehead published a short paper about dominoes.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "He showed that a falling domino can knock over another domino about one and a half times its size.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "So, let's do the math.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "The first domino is five millimeters tall.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "Domino number ten is already about nineteen centimeters.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "Domino eighteen is almost five meters.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "And domino number twenty-nine would be over four hundred meters tall.",
+     "mode": "normal",
+     "pause": 0.55
+    },
+    {
+     "text": "Taller than the Empire State Building.",
+     "mode": "normal",
+     "pause": 0.7
+    },
+    {
+     "text": "All of it, started by a push you can barely feel.",
+     "mode": "normal",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

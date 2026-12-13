@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Domino Fast Facts</title>
+<style>
+@font-face{font-family:"Inter";src:url("../materials/fonts/Inter-latin-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+html,body{margin:0;background:transparent;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;font-family:"Inter";color:#fff}
+.sub{position:absolute;left:80px;right:80px;top:1330px;text-align:center;font-size:46px;font-weight:600;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 2px #000}
+.src{position:absolute;left:60px;top:250px;font-size:20px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.big{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:150px;font-weight:800;letter-spacing:-5px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.bigl{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:24px;font-weight:600;letter-spacing:.3em;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tab{position:absolute;left:140px;right:140px;top:300px;padding:26px 34px;background:rgba(8,8,8,.62);backdrop-filter:blur(8px);border-radius:18px;border:1px solid rgba(255,255,255,.22)}
+.row{display:flex;justify-content:space-between;font-size:46px;font-weight:600;padding:6px 0;font-variant-numeric:tabular-nums}
+.row .n{color:rgba(255,255,255,.6);font-weight:500}
+.row.hot{font-size:64px;font-weight:800}
+.es{font-size:24px;letter-spacing:.14em;color:rgba(255,255,255,.8);margin-top:10px;font-weight:600}
+</style></head>
+<body>
+<div id="st">
+ <div class="src" id="src">WHITEHEAD · AM. J. PHYS. 1983</div>
+ <div class="big" id="big">×1.5</div><div class="bigl" id="bigl">EVERY DOMINO</div>
+ <div class="tab" id="tab">
+  <div class="row" id="r0"><span class="n">#1</span><span>5 mm</span></div>
+  <div class="row" id="r1"><span class="n">#10</span><span>19 cm</span></div>
+  <div class="row" id="r2"><span class="n">#18</span><span>4.9 m</span></div>
+  <div class="row hot" id="r3"><span class="n">#29</span><span>426 m</span></div>
+  <div class="es" id="es">EMPIRE STATE BUILDING: 381 m</div>
+ </div>
+ <div class="sub" id="sub"></div>
+</div>
+<script src="48_vo/prof_words.js"></script>
+<script>
+const OFF=0.15,DUR=6.6,W=window.PW.map(([w,a,b])=>[w,a+OFF,b+OFF]);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=(t,a,b)=>clamp((t-a)/(b-a));
+const at=k=>W[k][1];
+const chunks=[[0,13],[13,19],[19,27]];
+const $=id=>document.getElementById(id);
+function pop(el,t,a){const k=P(t,a,a+.18);el.style.opacity=k.toFixed(3);el.style.transform=`scale(${(1.25-.25*k).toFixed(3)})`;}
+function seek(t){
+  const ci=chunks.findIndex(([a,b],i)=>t>=W[a][1]-.05&&(i===chunks.length-1||t<W[chunks[i+1][0]][1]-.05));
+  $("sub").textContent=ci>=0?W.slice(chunks[ci][0],chunks[ci][1]).filter(w=>w[1]<=t+.05).map(w=>w[0]).join(" "):"";
+  $("src").style.opacity=(1-P(t,2,2.3)).toFixed(3);
+  const bigOn=t<W[13][1]-.05;pop($("big"),t,at(9));$("big").style.opacity=bigOn?$("big").style.opacity:0;$("bigl").style.opacity=bigOn?P(t,at(9),at(9)+.2):0;
+  $("tab").style.opacity=t>=W[13][1]-.05?1:0;
+  [[0,13],[1,15],[2,17],[3,20]].forEach(([r,k])=>pop($("r"+r),t,at(k)));
+  $("es").style.opacity=P(t,at(23),at(23)+.15).toFixed(3);
+}
+window.seek=seek;window.DUR=DUR;document.fonts.ready.then(()=>{seek(0);window.READY=true;});
+</script>
+</body></html>

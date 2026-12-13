@@ -12,7 +12,8 @@ N, H0, R = 8, 0.20, 1.5
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-sc.cycles.samples = 12 if TEST else 16; sc.cycles.use_denoising = True
+sc.cycles.samples = 12 if TEST else int(os.environ.get("SAMPLES", 16))
+sc.cycles.max_bounces = int(os.environ.get("BOUNCES", 12)); sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = 540, 960
 sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = int(FPS * SECONDS)
 sc.render.image_settings.file_format = "PNG"
@@ -115,5 +116,6 @@ if TEST:
     for f in (1, 120, 200, 420, 680, 800):
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f"test_{f:04d}.png"); bpy.ops.render.render(write_still=True)
 else:
+    sc.frame_start = int(os.environ.get("START", 1)); sc.render.use_overwrite = False
     sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)
 print("done")

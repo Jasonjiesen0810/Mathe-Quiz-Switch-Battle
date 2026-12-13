@@ -1,0 +1,20 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.0
+ },
+ "parts": [
+  "In 1983, a physicist named Lorne Whitehead published a short paper about dominoes.",
+  "He showed that a falling domino can knock over another one, about one and a half times its size.",
+  "So, let's do the math.",
+  "The first domino is five millimeters tall.",
+  "Domino number ten is already about nineteen centimeters.",
+  "Domino eighteen is almost five meters.",
+  "And domino number twenty-nine would be over four hundred meters tall.",
+  "Taller than the Empire State Building.",
+  "All of it, started by a push you can barely feel."
+ ]
+}

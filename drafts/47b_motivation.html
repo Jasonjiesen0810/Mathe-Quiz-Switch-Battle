@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Push The Small One</title>
+<style>.hl.card{font-size:96px!important;font-weight:800;letter-spacing:-2.5px;line-height:1.05}.hl.card .gold{font-size:1.15em}</style></head>
+<body>
+<script src="47_vo/mot_words.js"></script>
+<script>
+/* Teil 2 von Video 47: schwarze Textkarte (still) → Harry (laut, schnell, Roast) */
+const S=window.MP;const DUR=35.2;
+const wt=w=>{const x=window.WORDS.find(v=>v[0].toLowerCase().replace(/[^a-z0-9]/g,"")===w);return x?x[1]:0;};
+window.VIDEO={DUR,theme:"mono",wordCaps:1,capLoud:1,capTop:560,capRed:["zero!","zero","now.","now","dumbass!","scared"],seed:471,audio:"",
+HEADS:[{a:.2,b:2.65,top:720,lines:[["Nobody","starts","with"],["the",{t:"big",gold:1},"one."]]}],
+LABELS:[],
+SFX:[...[0,1,2].map(i=>[S[0]+.5+i*.55,"thud",.9]),[S[2]+.9,"impact",.8],[S[4]+.1,"whoosh",.9],[S[5]+.3,"heartbeat",.9],[S[6],"impact",1],[S[7]+.5,"tick",.8],[S[7]+1.2,"tick",.8],[S[7]+2,"tick",.8],[S[8]+.3,"scratch",.9],[S[8]+1.2,"scratch",.9],[S[9]+.6,"brick",1],[S[9]+2.2,"impact",1]],
+build(K){const {el,txt,C,scene,makeFig,label,pill,GY}=K;const S2=K.S={};
+ const L={fill:"none",stroke:"#FFFFFF","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round",filter:"url(#glow)"};const st=o=>Object.assign({},L,o);
+ const dom=(p,h)=>{const g=el("g",{},p);el("rect",st({x:0,y:-h,width:h*.14,height:h,rx:3}),g);g.h=h;return g;};
+ S2.fig=makeFig();
+ S2.couch=el("path",st({d:"M250,1440 L250,1330 L560,1330 L560,1440 M250,1330 L250,1250","stroke-width":2.5}),scene);
+ S2.phone=el("rect",st({width:26,height:44,rx:6,"stroke-width":2.5}),scene);
+ S2.mon=[0,1,2].map(i=>{const g=pill(scene,0,0,"MONDAY",C.white,260,30,72);g.x=[700,760,680][i];g.y=[860,1000,1140][i];return g;});
+ const icon=(d)=>{const g=el("g",{opacity:0},scene);el("path",st({d,"stroke-width":3}),g);return g;};
+ S2.icons=[icon("M-60,-45 L60,-45 L60,45 L-60,45 Z M-45,-30 L-10,-30 L-10,0 L-45,0 Z M5,-30 L45,-30 M5,-12 L45,-12 M-45,15 L45,15"),icon("M-28,-50 L28,-50 L28,50 L-28,50 Z M-8,-14 L12,0 L-8,14 Z"),icon("M-40,20 Q-40,-45 0,-45 Q40,-45 40,20 M-48,10 L-48,40 L-30,40 L-30,10 Z M48,10 L48,40 L30,40 L30,10 Z")];
+ S2.iconL=["VISION BOARD","MOTIVATION","GYM PLAYLIST"].map(l=>label(scene,0,0,l,18,{opacity:0}));
+ S2.small=dom(scene,90);S2.pushedL=label(scene,0,0,"PUSHED TODAY: 0",22,{fill:"#EDEDED",opacity:0});
+ S2.sheets=[...Array(9)].map((_,i)=>{const g=el("g",{opacity:0},scene);el("rect",st({x:-70,y:-90,width:140,height:180,rx:6,fill:"#0a0a0a","stroke-width":2}),g);[0,1,2,3].forEach(j=>el("line",{x1:-45,y1:-50+j*28,x2:45,y2:-50+j*28,stroke:"#666","stroke-width":5},g));return g;});
+ S2.planL=label(scene,700,780,"PLANNING SINCE 2021",22,{fill:"#EDEDED",opacity:0});
+ S2.giant=dom(scene,1050);S2.chain=[1,1.5,2.25,3.4,5.1].map(k=>dom(scene,90*k));
+ S2.real=el("image",{href:"47_vo/fallen.png",x:0,y:0,width:1080,height:1920,opacity:0,preserveAspectRatio:"xMidYMid slice"},scene);
+ S2.proof=pill(scene,0,0,"PHYSICS: PROVED",C.gold,420,28,76);
+ S2.plan=["1 TASK","5 MINUTES","RIGHT NOW"].map((l,i)=>{const g=pill(scene,0,0,l,i===2?C.gold:C.white,320,28,76);g.x=540;g.y=860+i*140;return g;});
+ S2.timer=txt(scene,540,1270,"5:00",90,{fill:"#fff","font-weight":700,"letter-spacing":-2,opacity:0,filter:"url(#glowB)"});
+ S2.not=["TOMORROW","AFTER THIS VIDEO"].map((l,i)=>{const g=pill(scene,0,0,l,C.red,i?430:300,28,72);g.x=540;g.y=880+i*150;g.cut=el("line",{x1:-200,y1:0,x2:-200,y2:0,stroke:"#FF453A","stroke-width":8,"stroke-linecap":"round"},g);return g;});
+ S2.save=pill(scene,0,0,"SAVE THIS",C.gold,300,28,76);
+},
+render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S:Z,camFX}={...K,S:K.S};const sw=(a,b)=>t>=a&&t<b;const s=window.MP;
+ const card=t<s[0]-.05;
+ /* Sofa + Handy (Satz 0–1) */
+ const couch=sw(s[0],s[2]);Z.couch.setAttribute("opacity",couch?1:0);
+ Z.mon.forEach((g,i)=>K.popAt(g,t,s[0]+.5+i*.55,s[1]-.05,1.5));
+ Z.icons.forEach((g,i)=>{const a=wt(["vision","motivation","gym"][i]);const k=win(t,a,s[2],.25,.2);g.setAttribute("opacity",k.toFixed(3));g.setAttribute("transform",`translate(${[680,860,770][i]},${[880,980,1130][i]}) scale(${(.6+.4*eBack(P(t,a,a+.3))).toFixed(3)})`);
+   Z.iconL[i].setAttribute("opacity",k.toFixed(3));Z.iconL[i].setAttribute("x",[680,860,770][i]);Z.iconL[i].setAttribute("y",[[880,980,1130][i]+80]);});
+ /* kleiner Stein + Zähler (2), Pläne (3–4) */
+ const smallOn=sw(s[2],s[5])||sw(s[9],DUR);
+ Z.pushedL.setAttribute("opacity",win(t,s[2]+.3,s[3],.2,.2).toFixed(3));Z.pushedL.setAttribute("x",640);Z.pushedL.setAttribute("y",1220);
+ Z.sheets.forEach((g,i)=>{const a=s[3]+.2+i*.25;const fly=eIO(P(t,s[4]+.05+i*.03,s[4]+.6+i*.03));g.setAttribute("opacity",(sw(s[3],s[5])&&t>=a?1-fly:0).toFixed(3));
+   g.setAttribute("transform",`translate(${700+(i%3-1)*40+fly*(i%2?900:-900)},${1350-i*42-fly*400}) rotate(${(i%2?4:-4)+fly*(i%2?120:-120)})`);});
+ Z.planL.setAttribute("opacity",win(t,s[3]+.6,s[4],.2,.2).toFixed(3));
+ /* Riese (5) */
+ const giantOn=sw(s[5],s[6])||t>=s[9];Z.giant.setAttribute("opacity",giantOn?1:0);
+ /* echtes Bild (6) */
+ const real=sw(s[6],s[7]);Z.real.setAttribute("opacity",real?1:0);Z.proof.x=540;Z.proof.y=760;K.popAt(Z.proof,t,s[6]+.15,s[7]-.05,1.5);
+ /* Plan (7) */
+ Z.plan.forEach((g,i)=>K.popAt(g,t,s[7]+.4+i*.75,s[8]-.05,1.45));
+ Z.timer.setAttribute("opacity",win(t,s[7]+2.4,s[8],.2,.2).toFixed(3));const sec=300-Math.floor(Math.max(0,t-(s[7]+2.4))*1);Z.timer.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
+ Z.not.forEach((g,i)=>{const a=s[8]+.1+i*.9;K.popAt(g,t,a,s[9]-.05,1.4);g.cut.setAttribute("x2",-200+400*eOut(P(t,a+.25,a+.55)));});
+ /* Finale (9): Stoß → Kette → Riese fällt */
+ const fall=(a,dur,max=80)=>{const u=P(t,a,a+dur);return u*u*max;};
+ const base=s[9]+.6;let x=430;
+ Z.chain.forEach((g,i)=>{g.setAttribute("opacity",t>=s[9]?1:0);const a=fall(base+i*.28,.32,i===4?75:70);g.setAttribute("transform",`translate(${x},${GY}) rotate(${a.toFixed(1)},${g.h*.14},0)`);x+=g.h*.14+g.h*.6;});
+ const ga=t>=s[9]?fall(base+5*.28,.6,88):0;Z.giant.setAttribute("transform",giantOn&&t>=s[9]?`translate(${x},${GY}) rotate(${ga.toFixed(1)},${1050*.14},0)`:`translate(760,${GY})`);
+ Z.small.setAttribute("opacity",sw(s[2],s[5])?1:0);Z.small.setAttribute("transform",`translate(560,${GY})`);
+ Z.save.x=540;Z.save.y=900;K.popAt(Z.save,t,s[9]+2.4,DUR,1.6);
+ /* Figur */
+ let o={x:400,y:GY,sit:1,chair:1,droop:.3,hold:1,look:.3};
+ if(card)o={x:-300,y:GY};
+ if(sw(s[2],s[5]))o={x:420,y:GY,look:1,droop:.2};
+ if(sw(s[5],s[6]))o={x:520,y:GY,look:1,droop:.5,sc:.8};
+ if(sw(s[6],s[9]))o={x:-300,y:GY};
+ if(t>=s[9])o={x:330,y:GY,look:1,point:eOut(P(t,s[9]+.2,s[9]+.6)),droop:-.2,col:"#FFFFFF"};
+ Z.fig.draw(o);Z.fig.shadow.setAttribute("opacity",0);Z.fig.g.setAttribute("opacity",(real?0:K.endFade).toFixed(3));
+ if(couch){const [hx,hy]=Z.fig.hand;Z.phone.setAttribute("x",hx-13);Z.phone.setAttribute("y",hy-38);Z.phone.setAttribute("opacity",1);}else Z.phone.setAttribute("opacity",0);
+ K.ground.setAttribute("opacity",card||real?0:1);
+ /* Kamera: hart, nah, Rucke */
+ const c=K.cam;
+ c.sc=1.22;c.cy=1180;c.cx=560;
+ if(sw(s[5],s[6])){c.sc=lerp(1.25,.85,eIO(P(t,s[5],s[6])));c.cy=lerp(1300,1000,eIO(P(t,s[5],s[6])));}
+ if(t>=s[9]){c.sc=lerp(1.2,.6,eIO(P(t,s[9]+.4,s[9]+2.6)));c.cx=lerp(400,700,eIO(P(t,s[9]+.4,s[9]+2.6)));c.cy=lerp(1300,1100,P(t,s[9],s[9]+2.6));c.dx+=540-c.cx;}
+ camFX.punch(t,c,s,.06,6);camFX.shake(t,c,[s[0]+.5,s[0]+1.05,s[0]+1.6],10,7);camFX.shake(t,c,[s[2]+.9,s[4]+.1,s[6],s[9]+2.2],18,5);
+ K.flash+=K.pulses(t,[s[0],s[6],s[9]+2.2],8,.5,.45);
+},
+};
+</script>
+<script src="lib/core.js"></script>
+</body></html>

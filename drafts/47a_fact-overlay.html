@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Domino Fact Overlay</title>
+<style>
+@font-face{font-family:"Inter";src:url("../materials/fonts/Inter-latin-var.woff2") format("woff2");font-weight:100 900;font-display:block}
+html,body{margin:0;background:transparent;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;font-family:"Inter";color:#fff}
+.sub{position:absolute;left:90px;right:90px;top:1330px;text-align:center;font-size:44px;font-weight:500;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9)}
+.src{position:absolute;left:60px;top:250px;font-size:22px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8);border-left:3px solid rgba(255,255,255,.8);padding-left:14px;line-height:1.4}
+.card{position:absolute;left:60px;top:250px;padding:22px 30px;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);border-radius:14px;border:1px solid rgba(255,255,255,.25)}
+.card .k{font-size:20px;letter-spacing:.18em;color:rgba(255,255,255,.7);font-weight:600}
+.card .v{font-size:76px;font-weight:700;letter-spacing:-2px;margin-top:6px}
+.card .s{font-size:22px;color:rgba(255,255,255,.75);margin-top:6px;font-weight:500}
+.formula{position:absolute;right:60px;top:250px;font-size:34px;font-weight:500;padding:14px 22px;background:rgba(10,10,10,.5);border-radius:12px;border:1px solid rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div id="st">
+ <div class="src" id="src">L. A. Whitehead<br>“Domino chain reaction”<br>American Journal of Physics, 1983</div>
+ <div class="formula" id="fx">h(n) = 5&nbsp;mm × 1.5<sup>n−1</sup></div>
+ <div class="card" id="card"><div class="k" id="ck"></div><div class="v" id="cv"></div><div class="s" id="cs"></div></div>
+ <div class="sub" id="sub"></div>
+</div>
+<script src="47_vo/prof_words.js"></script>
+<script>
+const OFF=0.3,DUR=34.4,P=window.PP.map(x=>x+OFF),W=window.PW.map(([w,a,b])=>[w,a+OFF,b+OFF]);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),Pp=(t,a,b)=>clamp((t-a)/(b-a));
+/* Untertitel in Häppchen à max. 6 Wörter, immer innerhalb eines Satzes */
+const chunks=[];{let si=0;const sent=P.map((s,i)=>[s,P[i+1]??1e9]);let cur=[];W.forEach((w,i)=>{const s=sent.findIndex(([a,b])=>w[1]>=a-.05&&w[1]<b-.05);
+  if(cur.length&&(cur.length>=6||s!==cur.s)){chunks.push(cur);cur=[];}if(!cur.length)cur.s=s;cur.push(w);});if(cur.length)chunks.push(cur);}
+const CARDS=[[P[3],P[4],"DOMINO #1","5 mm",""],[P[4],P[5],"DOMINO #10","≈ 19 cm",""],[P[5],P[6],"DOMINO #18","≈ 4.9 m",""],[P[6],P[8],"DOMINO #29","≈ 426 m","Empire State Building: 381 m (roof)"]];
+const $=id=>document.getElementById(id);
+function seek(t){
+  const c=chunks.find((c,i)=>t>=c[0][1]-.05&&t<(chunks[i+1]?Math.min(chunks[i+1][0][1]-.05,c[c.length-1][2]+.6):c[c.length-1][2]+.8));
+  $("sub").textContent=c?c.map(w=>w[0]).join(" "):"";
+  $("src").style.opacity=(Pp(t,.4,.9)*(1-Pp(t,P[1]+1.5,P[1]+2))).toFixed(3);
+  $("fx").style.opacity=(Pp(t,P[2]+.3,P[2]+.8)*(1-Pp(t,P[8]-.2,P[8]+.3))).toFixed(3);
+  const cd=CARDS.find(([a,b])=>t>=a&&t<b);const k=cd?Pp(t,cd[0],cd[0]+.3):0;
+  $("card").style.opacity=cd?k.toFixed(3):0;$("card").style.transform=`translateY(${((1-k)*14).toFixed(1)}px)`;$("card").style.top=cd?"360px":"360px";
+  if(cd){$("ck").textContent=cd[2];$("cv").textContent=cd[3];$("cs").textContent=t>=P[7]?cd[4]:"";}
+}
+window.seek=seek;window.DUR=DUR;document.fonts.ready.then(()=>{seek(0);window.READY=true;});
+</script>
+</body></html>

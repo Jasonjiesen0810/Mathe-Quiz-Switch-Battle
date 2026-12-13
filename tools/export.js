@@ -17,7 +17,7 @@ const fs = require('fs');
     fs.mkdirSync(a3, { recursive: true });
     for (const t of a4.split(',').map(Number)) {
       await page.evaluate(t => window.seek(t), t);
-      await page.screenshot({ path: path.join(a3, `t${String(t).replace('.', '_')}.png`) });
+      await page.screenshot({ path: path.join(a3, `t${String(t).replace('.', '_')}.png`), omitBackground: !!process.env.ALPHA });
     }
     await browser.close();
     return;
@@ -29,11 +29,13 @@ const fs = require('fs');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const args = ['-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-'];
   if (a4) args.push('-i', a4, '-c:a', 'aac', '-b:a', '192k', '-shortest');
-  args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
+  // ALPHA=1: transparenter Export (PNG-Codec in .mov) für Overlays über echtem Filmmaterial
+  if (process.env.ALPHA) args.push('-c:v', 'png', out);
+  else args.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'ignore', 'inherit'] });
   for (let i = 0; i < frames; i++) {
     await page.evaluate(t => window.seek(t), i / fps);
-    const buf = await page.screenshot({ type: 'png' });
+    const buf = await page.screenshot({ type: 'png', omitBackground: !!process.env.ALPHA });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % fps === 0) process.stdout.write(`\r${(i / fps).toFixed(0)} / ${dur} s`);
   }

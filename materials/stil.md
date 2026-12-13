@@ -211,3 +211,17 @@ Beispiel: Fakt über eine Schlange → "It isn't the bite that kills you." → S
 - `theme:"lab"` = eigener dunkler Experiment-Raum (monochrome Gitterwand + Gitterboden mit Horizont-Nebel, Draufsicht über `K.labRoom.set(1)`), Label oben "EXPERIMENT 0X · …".
 - Einzelwort-Untertitel: `wordCaps:1`, Zeitstempel per `tools/words.py` (Whisper-venv) → `NN_vo/words.js`; Schlüsselwörter in `capHi` erscheinen kursiv-serif; `capTop` verschiebt die Position.
 - Kamera folgt Objekten über `c.cx/c.cy` + Ausgleich `c.dx/c.dy` (Zoom-Punkt ≠ Bildmitte!).
+
+## FORMAT v2: ZWEI VIDEOS IN EINEM (Feedback 13.12.) – ab Video 47
+**Teil 1 – echtes Wissensvideo (ausführlich, ~30–40 s):**
+- Wirkt wie eine Physik-/Biologie-Aufgabe mit echten, geprüften Zahlen und Quelle (z. B. Whitehead 1983, Formel h(n)=5 mm×1,5ⁿ⁻¹).
+- **Realistische Bilder** (Blender-3D mit echter Physik, `tools/blender/…`) – darf NICHT nach Motivationsvideo aussehen.
+- Doku-Overlays: schlichte Untertitel, Quellenangabe, Messwert-Karten, Formel (transparent über das Filmmaterial).
+- **Keine Musik**, nur echte Geräusche. Stimme: **ElevenLabs „Chris“** (mittelalter Lehrer, eleven_multilingual_v2).
+**Übergang:** harter Schnitt auf Schwarz, Kipp-Satz groß und fett, still eingeblendet.
+**Teil 2 – Motivation (Roast):**
+- Stimme: **ElevenLabs „Harry“** (eleven_v3 mit Tags [angry]/[shouting]/[sarcastic]), +22 % und +12 % Tempo, Pausen gekürzt (`tools/tighten.py`) → Schlag auf Schlag.
+- Ton: direkt, anschreien, runtermachen mit Humor ("genius", "dumbass"), sehr konkrete ertappende Details, dann ein echter praktischer Tipp, am Ende CTA ("Save this").
+- Musik erst ab hier. Große laute Wort-Untertitel (`capLoud`), Rot nur sehr selten (`capRed`).
+- Referenzen nie kopieren – nur Prinzip übernehmen.
+Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `tools/assemble_split.py <config.json>`.

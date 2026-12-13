@@ -84,6 +84,8 @@ body.export #ui{display:none}`+(MONO?`
 .hl .mark span{font-weight:500;letter-spacing:-.5px}
 .label{font-family:"Inter";font-weight:500;font-size:22px;letter-spacing:.24em;color:#8A8A8A}
 #wcap{position:absolute;left:0;right:0;top:1150px;text-align:center;font-family:"Inter";font-weight:800;font-size:112px;letter-spacing:-2px;color:#fff;-webkit-text-stroke:3px rgba(0,0,0,.55);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.75),0 0 30px rgba(255,255,255,.18);pointer-events:none}
+#wcap.loud{font-weight:900;font-size:128px;text-transform:uppercase;letter-spacing:-3px;-webkit-text-stroke:0;text-shadow:0 0 40px rgba(255,255,255,.35),0 6px 24px rgba(0,0,0,.8)}
+#wcap.red{color:#FF453A;text-shadow:0 0 44px rgba(255,69,58,.55),0 6px 24px rgba(0,0,0,.8)}
 #wcap.serif{font-family:"ISerif";font-style:italic;font-weight:400;font-size:128px;letter-spacing:0;-webkit-text-stroke:0}
 .label.lab{font-size:24px;color:#EDEDED;letter-spacing:.32em;font-weight:500;text-shadow:0 0 18px rgba(255,255,255,.35)}
 #wipe{position:absolute;top:-10%;bottom:-10%;width:160%;left:-30%;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(5,5,5,0) 0%,#050505 22%,#050505 78%,rgba(5,5,5,0) 100%)}
@@ -203,7 +205,7 @@ const popAt=(g,t,a,b,base=1)=>{sfx("pop",a,.6);const k=eBack(P(t,a,a+.4))*(1-eIO
 
 /* headlines */
 const heads=document.getElementById("heads");
-V.HEADS.forEach(h=>{const d=document.createElement("div");d.className="hl"+(h.hook?" hook":"");d.style.top=(h.top||290)+"px";h.words=[];
+V.HEADS.forEach(h=>{const d=document.createElement("div");d.className="hl"+(h.hook?" hook":"")+(h.top>=700?" card":"");d.style.top=(h.top||290)+"px";h.words=[];
   h.lines.forEach(line=>{const ln=document.createElement("span");ln.className="ln";
     line.forEach(tok=>{const o=typeof tok==="string"?{t:tok}:tok;const w=document.createElement("span");w.className="w"+(o.gold?" gold":"")+(o.red?" red":"")+(o.mark?" mark":"");
       if(o.mark){w.innerHTML='<i></i><span>'+o.t+'</span>';w.bar=w.querySelector("i");w.txt=w.querySelector("span");}else w.textContent=o.t;
@@ -212,7 +214,7 @@ V.HEADS.forEach(h=>{const d=document.createElement("div");d.className="hl"+(h.ho
 
 /* Einzelwort-Untertitel (window.WORDS aus tools/words.py) */
 const WC=(V.wordCaps&&window.WORDS)?(()=>{const d=document.createElement("div");d.id="wcap";if(V.capTop)d.style.top=V.capTop+"px";document.getElementById("heads").appendChild(d);return d;})():null;
-const capHi=(V.capHi||[]).map(w=>w.toLowerCase());
+const capHi=(V.capHi||[]).map(w=>w.toLowerCase());const capRed=(V.capRed||[]).map(w=>w.toLowerCase());
 /* camera helpers: call inside render(t,K) */
 /* ---- MONO-Bausteine: Hängelampe, Linien-Schreibtisch, Labels, große Zahlen ---- */
 function lamp(x,y=170,w=440,parent){const g=el("g",{},parent||bgfx);
@@ -285,7 +287,7 @@ function seek(t){t=clamp(t,0,V.DUR);
   {const w=document.getElementById("wipe");if(w&&!K.wipeOn)w.style.opacity=0;}
   if(WC){const W=window.WORDS;let cur=-1;for(let i=0;i<W.length;i++){if(W[i][1]<=t+.03)cur=i;else break;}
     let show=cur>=0&&(t<W[cur][2]+.45)&&(cur===W.length-1||t<W[cur+1][1]+.03)&&!(V.capOff&&V.capOff(t));
-    if(show){const w=W[cur][0];const key=w.toLowerCase().replace(/[^a-z']/g,"");WC.textContent=w.replace(/[.,:;!?]+$/,"");WC.className=capHi.includes(key)?"serif":"";
+    if(show){const w=W[cur][0];const key=w.toLowerCase().replace(/[^a-z']/g,"");WC.textContent=w.replace(/[.,:;!?]+$/,"");WC.className=[V.capLoud?"loud":"",capHi.includes(key)?"serif":"",capRed.includes(key)?"red":""].join(" ");
       const k=clamp((t-W[cur][1])/.12);WC.style.opacity=1;WC.style.transform=`scale(${(1.16-.16*eOut(k)).toFixed(3)})`;}else WC.style.opacity=0;}
   const c=K.cam;if(!V.noDrift)camFX.drift(t,c,V.drift??(MONO?.6:1));
   cam.setAttribute("transform",`translate(${(c.cx+c.dx).toFixed(2)},${(c.cy+c.dy).toFixed(2)}) rotate(${(c.rot||0).toFixed(3)}) scale(${(c.sc*1.02).toFixed(4)}) translate(${-c.cx},${-c.cy})`);

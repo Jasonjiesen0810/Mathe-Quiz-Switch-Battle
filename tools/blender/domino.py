@@ -5,14 +5,15 @@ import bpy, math, sys, os
 from mathutils import Vector
 
 OUT = sys.argv[1]; TEST = len(sys.argv) > 2 and sys.argv[2] == "test"
-FPS, SECONDS = 30, 12.5
+FPS, SECONDS = 24, 34.4
+F_P = 180  # Stoß bei 7,5 s
 N, H0, R = 8, 0.20, 1.5
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-sc.cycles.samples = 12 if TEST else 20; sc.cycles.use_denoising = True
-sc.render.resolution_x, sc.render.resolution_y = 720, 1280
+sc.cycles.samples = 12 if TEST else 16; sc.cycles.use_denoising = True
+sc.render.resolution_x, sc.render.resolution_y = 540, 960
 sc.render.fps = FPS; sc.frame_start = 1; sc.frame_end = int(FPS * SECONDS)
 sc.render.image_settings.file_format = "PNG"
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
@@ -41,7 +42,7 @@ mTable.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.
 
 # Tisch
 bpy.ops.mesh.primitive_plane_add(size=60, location=(10, 0, 0)); table = bpy.context.object; table.data.materials.append(mTable)
-bpy.ops.rigidbody.world_add(); rw = sc.rigidbody_world; rw.time_scale = 0.62; rw.substeps_per_frame = 20; rw.solver_iterations = 30
+bpy.ops.rigidbody.world_add(); rw = sc.rigidbody_world; rw.time_scale = 0.28; rw.substeps_per_frame = 20; rw.solver_iterations = 30
 rw.point_cache.frame_start = 1; rw.point_cache.frame_end = sc.frame_end
 bpy.ops.rigidbody.object_add(); table.rigid_body.type = "PASSIVE"; table.rigid_body.friction = 0.6
 
@@ -62,8 +63,8 @@ for k in range(N):
 bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.25, location=(-0.12, 0, H0 * 0.85), rotation=(0, math.radians(90), 0)); pin = bpy.context.object
 pm = bpy.data.materials.new("Pin"); pm.use_nodes = True; pm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.05, 0.05, 0.05, 1); pin.data.materials.append(pm)
 bpy.ops.rigidbody.object_add(); pin.rigid_body.type = "ACTIVE"; pin.rigid_body.kinematic = True
-pin.location.x = -0.16; pin.keyframe_insert("location", frame=1); pin.keyframe_insert("location", frame=28)
-pin.location.x = -0.02; pin.keyframe_insert("location", frame=40); pin.location.x = -0.10; pin.keyframe_insert("location", frame=60)
+pin.location.x = -0.16; pin.keyframe_insert("location", frame=1); pin.keyframe_insert("location", frame=F_P - 14)
+pin.location.x = -0.02; pin.keyframe_insert("location", frame=F_P); pin.location.x = -0.10; pin.keyframe_insert("location", frame=F_P + 24)
 
 # Licht: große Softbox + Kante
 bpy.ops.object.light_add(type="AREA", location=(1.5, -3.5, 4.5)); L1 = bpy.context.object; L1.data.energy = 2200; L1.data.size = 5
@@ -85,22 +86,33 @@ for f in range(sc.frame_start, sc.frame_end + 1):
         up = b.matrix_world.to_3x3() @ Vector((0, 0, 1))
         if up.z < 0.97: k = i
     fronts.append(k)
-smooth = []
-for i, k in enumerate(fronts):
-    target = min(N - 1, k + 1); prev = smooth[-1] if smooth else 0.0
-    smooth.append(prev + (target - prev) * 0.035)
-for f, s in zip(range(sc.frame_start, sc.frame_end + 1), smooth):
-    i0 = int(s); fr = s - i0; i1 = min(N - 1, i0 + 1)
+def frame_cam(sv):
+    i0 = int(sv); fr = sv - i0; i1 = min(N - 1, i0 + 1)
     h = blocks[i0][1] * (1 - fr) + blocks[i1][1] * fr; bx = blocks[i0][2] * (1 - fr) + blocks[i1][2] * fr
     tgt = Vector((bx + 0.1 * h, 0, h * 0.55))
-    cam.location = tgt + Vector((-1.3 * h - 0.15, -3.3 * h - 0.3, 0.45 * h + 0.06))
-    d = tgt - cam.location; cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-    cam.data.dof.focus_distance = d.length
+    return tgt, tgt + Vector((-1.3 * h - 0.15, -3.3 * h - 0.3, 0.45 * h + 0.06))
+ease = lambda u: u * u * (3 - 2 * u)
+F_ALL = next((f for f, k in zip(range(sc.frame_start, sc.frame_end + 1), fronts) if k >= N - 1), sc.frame_end) + 36
+mid = Vector((blocks[-1][2] * 0.55, 0, blocks[-1][1] * 0.15)); wideL = mid + Vector((-blocks[-1][1] * 0.6, -blocks[-1][1] * 3.2, blocks[-1][1] * 1.6))
+sm = 0.0
+for f in range(sc.frame_start, sc.frame_end + 1):
+    k = fronts[f - 1]
+    if f < F_P - 24:
+        sv = (N - 1) * (1 - ease(min(1, (f - 1) / (F_P - 40)))); sm = sv
+    elif f < F_P:
+        sv = 0.0; sm = 0.0
+    else:
+        sm += (min(N - 1, k + 1) - sm) * 0.03; sv = sm
+    tgt, loc = frame_cam(sv)
+    if f > F_ALL:
+        u = ease(min(1, (f - F_ALL) / 90)); tgt = tgt.lerp(mid, u); loc = loc.lerp(wideL, u)
+    cam.location = loc; d = tgt - loc; cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); cam.data.dof.focus_distance = d.length
     cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f); cam.data.dof.keyframe_insert("focus_distance", frame=f)
+print("F_ALL", F_ALL, "FRONTS", fronts[::24])
 
 os.makedirs(OUT, exist_ok=True)
 if TEST:
-    for f in (1, 120, 300):
+    for f in (1, 120, 200, 420, 680, 800):
         sc.frame_set(f); sc.render.filepath = os.path.join(OUT, f"test_{f:04d}.png"); bpy.ops.render.render(write_still=True)
 else:
     sc.render.filepath = os.path.join(OUT, "f_"); bpy.ops.render.render(animation=True)

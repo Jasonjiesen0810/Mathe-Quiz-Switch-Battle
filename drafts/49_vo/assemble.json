@@ -1,51 +1,52 @@
 {
  "nr": 49,
  "name": "paper-fold",
- "part1_dur": 6.65,
- "part2_dur": 28.15,
+ "part1_dur": 21.713,
+ "part2_dur": 29.34,
  "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_paper/f_%04d.png",
  "frames_fps": 24,
  "overlay_html": "drafts/49a_fact-overlay.html",
  "part2_html": "drafts/49b_motivation.html",
- "voice1": "drafts/49_vo/el_prof/voice.wav",
- "voice1_at": 0.15,
+ "voice1": "drafts/49_vo/el_prof2/voice.wav",
+ "voice1_at": 0.2,
  "voice2": "drafts/49_vo/part2_voice.wav",
  "voice2_at": 0.0,
  "sfx1": [
   [
-   0.2,
-   "scratch",
+   2.72,
+   "tick",
+   0.55
+  ],
+  [
+   7.1,
+   "tick",
+   0.55
+  ],
+  [
+   11.14,
+   "tick",
+   0.55
+  ],
+  [
+   15.6,
+   "tick",
+   0.55
+  ],
+  [
+   18.48,
+   "tick",
+   0.55
+  ],
+  [
+   18.88,
+   "whoosh",
    0.7
-  ],
-  [
-   0.95,
-   "scratch",
-   0.7
-  ],
-  [
-   1.75,
-   "whoosh",
-   0.4
-  ],
-  [
-   2.95,
-   "whoosh",
-   0.5
-  ],
-  [
-   4.85,
-   "whoosh",
-   0.6
-  ],
-  [
-   5.6,
-   "impact",
-   0.6
   ]
  ],
  "music": "s13_disgracemode.mp3",
  "music_offset": 29.0,
  "music_vol": 0.38,
  "music_from": 0.1,
- "scene": "paper"
+ "scene": "paper",
+ "part1_html": "drafts/49a_presentation.html"
 }

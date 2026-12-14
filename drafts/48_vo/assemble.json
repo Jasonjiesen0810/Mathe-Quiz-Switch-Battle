@@ -1,6 +1,90 @@
-{"nr":48,"name":"domino-roast","part1_dur":6.6,"part2_dur":34.8,
- "base_video":"drafts/48_vo/build/base1.mp4",
- "overlay_html":"drafts/48a_fact-overlay.html","part2_html":"drafts/48b_motivation.html",
- "voice1":"drafts/48_vo/el_prof/voice.wav","voice1_at":0.15,"voice2":"drafts/48_vo/part2_voice.wav","voice2_at":0.0,
- "sfx1":[[0.1,"tick",1.2],[0.55,"brick",0.35],[1.25,"brick",0.45],[2.1,"brick",0.5],[2.7,"brick",0.6],[3.3,"thud",0.7],[3.9,"thud",0.8],[4.6,"thud",0.9],[5.6,"impact",0.9]],
- "music":"s2_180db_130.mp3","music_offset":0,"music_vol":0.38,"music_from":0.1}
+{
+ "nr": 48,
+ "name": "domino-roast",
+ "part1_dur": 24.301,
+ "part2_dur": 36.43,
+ "base_video": "drafts/48_vo/build/base1.mp4",
+ "overlay_html": "drafts/48a_fact-overlay.html",
+ "part2_html": "drafts/48b_motivation.html",
+ "voice1": "drafts/48_vo/el_prof2/voice.wav",
+ "voice1_at": 0.2,
+ "voice2": "drafts/48_vo/part2_voice.wav",
+ "voice2_at": 0.0,
+ "sfx1": [
+  [
+   1.96,
+   "tick",
+   0.55
+  ],
+  [
+   5.98,
+   "tick",
+   0.55
+  ],
+  [
+   10.8,
+   "tick",
+   0.55
+  ],
+  [
+   15.84,
+   "tick",
+   0.55
+  ],
+  [
+   20.32,
+   "tick",
+   0.55
+  ],
+  [
+   20.72,
+   "impact",
+   0.9
+  ],
+  [
+   6.58,
+   "brick",
+   0.3
+  ],
+  [
+   8.18,
+   "brick",
+   0.35
+  ],
+  [
+   9.78,
+   "brick",
+   0.4
+  ],
+  [
+   11.38,
+   "brick",
+   0.45
+  ],
+  [
+   12.98,
+   "brick",
+   0.5
+  ],
+  [
+   14.58,
+   "brick",
+   0.55
+  ],
+  [
+   16.18,
+   "brick",
+   0.6000000000000001
+  ],
+  [
+   17.78,
+   "brick",
+   0.65
+  ]
+ ],
+ "music": "s2_180db_130.mp3",
+ "music_offset": 0,
+ "music_vol": 0.38,
+ "music_from": 0.1,
+ "part1_html": "drafts/48a_presentation.html"
+}

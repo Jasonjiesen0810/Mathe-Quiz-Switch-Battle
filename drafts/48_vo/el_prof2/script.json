@@ -1,0 +1,17 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.02
+ },
+ "parts": [
+  "Here's a strange law of physics.",
+  "A falling domino can knock over another domino, about one and a half times bigger.",
+  "So let's start small. Five millimeters, about the size of a grain of rice.",
+  "Domino number ten: nineteen centimeters. As tall as a water bottle.",
+  "Domino eighteen: almost five meters. As tall as a giraffe.",
+  "And domino twenty-nine? Taller than the Empire State Building."
+ ]
+}

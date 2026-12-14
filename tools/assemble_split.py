@@ -9,11 +9,15 @@ env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_o
 def sh(*a, **k): subprocess.run(list(a), check=True, **k)
 D1, D2, FPS = cfg["part1_dur"], cfg["part2_dur"], 30
 # 1) Filmmaterial → 1080x1920/30fps
-if cfg.get("base_video"): shutil.copy(cfg["base_video"], f"{W}/base1.mp4") if os.path.abspath(cfg["base_video"]) != os.path.abspath(f"{W}/base1.mp4") else None
+if cfg.get("part1_html"): pass
+elif cfg.get("base_video"): shutil.copy(cfg["base_video"], f"{W}/base1.mp4") if os.path.abspath(cfg["base_video"]) != os.path.abspath(f"{W}/base1.mp4") else None
 else: sh("ffmpeg", "-loglevel", "error", "-y", "-framerate", str(cfg["frames_fps"]), "-i", cfg["frames"], "-vf", f"scale=1080:1920:flags=lanczos,fps={FPS},format=yuv420p", "-t", str(D1), "-c:v", "libx264", "-crf", "14", "-preset", "medium", f"{W}/base1.mp4")
 # 2) Overlay (transparent) + 3) Motivationsteil
-sh("node", "tools/export.js", cfg["overlay_html"], f"{W}/ov.mov", str(FPS), env=dict(env, ALPHA="1"))
-sh("ffmpeg", "-loglevel", "error", "-y", "-i", f"{W}/base1.mp4", "-i", f"{W}/ov.mov", "-filter_complex", "[0][1]overlay=format=auto,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-t", str(D1), f"{W}/part1.mp4")
+if cfg.get("part1_html"):  # Präsentation: komplettes Teil-1-HTML (Bildfolge + Folien)
+    sh("node", "tools/export.js", cfg["part1_html"], f"{W}/part1.mp4", str(FPS), env=env)
+else:
+    sh("node", "tools/export.js", cfg["overlay_html"], f"{W}/ov.mov", str(FPS), env=dict(env, ALPHA="1"))
+    sh("ffmpeg", "-loglevel", "error", "-y", "-i", f"{W}/base1.mp4", "-i", f"{W}/ov.mov", "-filter_complex", "[0][1]overlay=format=auto,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-t", str(D1), f"{W}/part1.mp4")
 sh("node", "tools/export.js", cfg["part2_html"], f"{W}/part2.mp4", str(FPS), env=env)
 sh("ffmpeg", "-loglevel", "error", "-y", "-i", f"{W}/part1.mp4", "-i", f"{W}/part2.mp4", "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", f"{W}/video.mp4")
 # 4) Ton: Stimmen + SFX (Teil 1 ohne Musik)

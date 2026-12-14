@@ -11,7 +11,7 @@ const fs = require('fs');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   await page.goto('file://' + path.resolve(html) + '?export=1');
-  await page.waitForFunction(() => window.READY === true);
+  await page.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
 
   if (out === '--stills') {
     fs.mkdirSync(a3, { recursive: true });

@@ -1,0 +1,17 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.02
+ },
+ "parts": [
+  "A sheet of paper is about a tenth of a millimeter thick.",
+  "Fold it once, and it's twice as thick. Fold it again, it doubles again.",
+  "After ten folds, it's about ten centimeters. As tall as a coffee mug.",
+  "After twenty folds, over a hundred meters. Taller than the Statue of Liberty.",
+  "After thirty folds, it reaches the edge of space.",
+  "And after forty-two folds, it reaches the Moon."
+ ]
+}

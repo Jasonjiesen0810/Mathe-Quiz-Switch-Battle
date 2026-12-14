@@ -1,0 +1,17 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.02
+ },
+ "parts": [
+  "Diamonds are made of pure carbon.",
+  "The same element as the graphite in your pencil.",
+  "The only real difference is pressure.",
+  "About a hundred and fifty kilometers underground, carbon gets squeezed with around forty-five thousand times the pressure of our air.",
+  "At around a thousand degrees Celsius. For millions of years.",
+  "And the pencil becomes a diamond."
+ ]
+}

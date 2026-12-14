@@ -231,3 +231,7 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - Untertitel im Roast: ganze Satzteile (max. 4 Wörter), neue Zeile unten, alte rutscht nach oben und wird dunkler – nie Einzelwort-Austausch, **nie Überlappungen** (Labels/Pillen nur im unteren Bereich, innerhalb des Bildes).
 - Mehr Kamerabewegung: ständige Fahrt/Zoom/Neigung, Punch auf jedem Satzteil, Shake auf geschrienen Sätzen.
 - Vorlagen: `drafts/lib/factov.js` (Teil-1-Overlay) + `drafts/lib/roast.js` (Teil 2), Szenen in `tools/blender/scenes.py`.
+### Feinschliff Format v2 (Feedback 14.12.)
+- **Wissensteil als ruhige Präsentation** (`drafts/lib/slides.js`): erst Grundprinzip, dann Schritte mit Alltagsvergleichen. Lehrer in normalem Tempo (+10 %). Folien: Thema, Schrittzähler, große Zahl, Vergleichsbox, Fortschrittsbalken; dahinter die realistischen 3D-Aufnahmen in Zeitlupe.
+- **Bildliche Vergleiche:** Vergleichsobjekt immer sichtbar daneben stellen (Größen-Grafik `scale`: Objekt und Vergleich im richtigen Verhältnis auf einer Grundlinie).
+- **Übergang = Unterbrechung, 0,0 s Pause:** Keine schwarze Karte. Der Lehrer spricht einen Brückensatz, der schon zum Motivationsspruch führt, und wird **mitten im Schlüsselwort abgeschnitten** ("Nobody ever starts by pushing the bi—"). Harry schreit im selben Frame sofort genau diesen Gedanken ("NOBODY STARTS WITH THE BIG ONE!"), mit Kameraruck und Blitz. Das Video soll sich anfühlen wie unterbrochen.

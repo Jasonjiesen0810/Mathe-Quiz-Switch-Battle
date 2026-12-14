@@ -43,10 +43,14 @@ const ICON={
  paper:'<path d="M18 8h26l10 10v44H18z"/><path d="M44 8v10h10"/>',
  domino:'<rect x="24" y="6" width="22" height="58" rx="3"/><path d="M24 35h22"/><circle cx="35" cy="20" r="3"/><circle cx="35" cy="50" r="3"/>',
 };
+const SH={domino:'<rect x="24" y="2" width="22" height="68" rx="3" fill="#F2F2F2" stroke="none"/><circle cx="35" cy="18" r="3.5" fill="#222"/><circle cx="35" cy="52" r="3.5" fill="#222"/><path d="M24 35h22" stroke="#222" stroke-width="2"/>',
+ stack:'<rect x="14" y="2" width="42" height="68" rx="2" fill="#F2F2F2" stroke="none"/><path d="M14 14h42M14 26h42M14 38h42M14 50h42M14 62h42" stroke="#bbb" stroke-width="1"/>'};
+function scaleSvg(sc,i){const H=300,mx=Math.max(...sc.map(x=>x[1]));let x=40;const parts=sc.map(([k,h,l],j)=>{const hh=Math.max(14,H*h/mx);const w=hh;const g=`<g transform="translate(${x},${330-hh}) scale(${(hh/70).toFixed(3)})" class="sc${j}">${SH[k]||ICON[k]||""}</g><text x="${x+w/2}" y="380" font-size="26" fill="rgba(255,255,255,.88)" stroke="none" text-anchor="middle" font-family="Inter" font-weight="600">${l}</text>`;x+=Math.max(w,180)+70;return g;});
+  return `<svg class="scale" id="scl${i}" viewBox="0 0 940 400" width="940" height="400" style="margin-top:26px" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="332" x2="920" y2="332" stroke="rgba(255,255,255,.5)" stroke-width="2"/>${parts.join("")}</svg>`;}
 const icon=k=>k?`<svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[k]||""}</svg>`:"";
 document.body.insertAdjacentHTML("afterbegin",`<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="shade"></div><div id="dim"></div>
 <div class="topic" id="topic">${D.topic||""}</div><div class="stepc" id="stepc"></div>
-${D.slides.map((s,i)=>`<div class="slide" id="sl${i}">${s.title?`<div class="t">${s.title}</div>`:""}${s.big?`<div class="b">${s.big}</div>`:""}${s.sub?`<div class="s">${s.sub}</div>`:""}${s.cmp?`<div class="cmp">${icon(s.icon)}<span>${s.cmp}</span></div>`:""}${s.bar!=null?`<div class="bar"><i id="bar${i}"></i></div>`:""}</div>`).join("")}
+${D.slides.map((s,i)=>`<div class="slide" id="sl${i}">${s.title?`<div class="t">${s.title}</div>`:""}${s.big?`<div class="b">${s.big}</div>`:""}${s.sub?`<div class="s">${s.sub}</div>`:""}${s.cmp?`<div class="cmp">${icon(s.icon)}<span>${s.cmp}</span></div>`:""}${s.bar!=null?`<div class="bar"><i id="bar${i}"></i></div>`:""}${s.scale?scaleSvg(s.scale,i):""}</div>`).join("")}
 <div class="sub" id="sub"></div></div>`);
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=(t,a,b)=>clamp((t-a)/(b-a)),ease=u=>u*u*(3-2*u),$=id=>document.getElementById(id);
 /* Bildfolge vorladen */

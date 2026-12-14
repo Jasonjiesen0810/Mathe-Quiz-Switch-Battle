@@ -1,12 +1,12 @@
 {
  "nr": 48,
  "name": "domino-roast",
- "part1_dur": 24.301,
- "part2_dur": 36.43,
+ "part1_dur": 26.038,
+ "part2_dur": 34.06,
  "base_video": "drafts/48_vo/build/base1.mp4",
  "overlay_html": "drafts/48a_fact-overlay.html",
  "part2_html": "drafts/48b_motivation.html",
- "voice1": "drafts/48_vo/el_prof2/voice.wav",
+ "voice1": "drafts/48_vo/teacher_full.wav",
  "voice1_at": 0.2,
  "voice2": "drafts/48_vo/part2_voice.wav",
  "voice2_at": 0.0,
@@ -85,6 +85,6 @@
  "music": "s2_180db_130.mp3",
  "music_offset": 0,
  "music_vol": 0.38,
- "music_from": 0.1,
+ "music_from": 0.0,
  "part1_html": "drafts/48a_presentation.html"
 }

@@ -11,10 +11,10 @@ const CARDN=SP.cardWords;                        // so viele Wörter gehören zu
 const phrases=[];let cur=[];
 W.slice(CARDN).forEach((w,i)=>{cur.push(w);if(/[.!?,]$/.test(w[0])||cur.length>=4){phrases.push(cur);cur=[];}});
 if(cur.length)phrases.push(cur);
-const HEADS=[{a:MP[0]-.05,b:MP[1]-.12,top:700,lines:SP.card.lines}];
+const NOCARD=!SP.card;const HEADS=NOCARD?[]:[{a:MP[0]-.05,b:MP[1]-.12,top:700,lines:SP.card.lines}];
 phrases.forEach((p,i)=>{const nx2=phrases[i+2];const a=p[0][1]-.06;const b=nx2?nx2[0][1]-.1:SP.dur-.4;
   const toks=p.map(w=>{const k=w[0].toLowerCase().replace(/[^a-z0-9']/g,"");return (SP.red||[]).includes(k)?{t:w[0],red:1}:(SP.serif||[]).includes(k)?{t:w[0],gold:1}:w[0];});
-  HEADS.push({a,b,top:470,lines:[toks],ph:1});});
+  HEADS.push({a:(NOCARD&&i===0)?-1:a,b,top:470,lines:[toks],ph:1});});
 const sIdx=t=>{let k=0;MP.forEach((m,i)=>{if(t>=m-.02)k=i;});return k;};
 const wAt=(s,j)=>{const st=MP[s];const ws=W.filter(w=>w[1]>=st-.02);return ws[j]?ws[j][1]:st;};
 window.VIDEO={DUR:SP.dur,theme:"mono",seed:SP.seed||7,audio:"",HEADS,LABELS:[],SFX:SP.sfx||[],
@@ -31,7 +31,7 @@ build(K){const {el,txt,C,scene,makeFig,label,pill,GY}=K;const S=K.S={};
   });
 },
 render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S,camFX}={...K,S:K.S};
-  const s=sIdx(t),card=t<MP[1]-.05;const nextT=i=>MP[i+1]??SP.dur;
+  const s=sIdx(t),card=!NOCARD&&t<MP[1]-.05;const nextT=i=>MP[i+1]??SP.dur;
   let realOn=false;
   (SP.scenes||[]).forEach(sc=>{const a=MP[sc.s],b=nextT(sc.s+(sc.span||0));
     if(sc.type==="pills")sc.els.forEach(g=>{const ta=wAt(sc.s,g.j);K.popAt(g,t,ta,b-.08,1.35);if(g.cut)g.cut.setAttribute("x2",-g.w/2+g.w*eOut(P(t,ta+.25,ta+.5)));});
@@ -56,10 +56,10 @@ render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S,camFX}={...K,S:K.S};
   /* Kamera: ständig in Bewegung, Fahrt je Satz, Punch auf jedem Satzteil, Shake auf geschrienen Sätzen */
   const c=K.cam;const k=P(t,MP[s],nextT(s));const dir=s%2?1:-1;
   c.sc=1.12+.08*eIO(k)+.03*Math.sin(t*.9);c.cx=540+dir*lerp(-40,40,eIO(k));c.cy=1180+30*Math.sin(t*.7);c.rot+=Math.sin(t*.55)*1.6+dir*eIO(k)*1.2;
-  camFX.punch(t,c,HEADS.slice(1).map(h=>h.a+.06),.035,6);camFX.punch(t,c,MP.slice(1),.08,5);
+  camFX.punch(t,c,HEADS.slice(NOCARD?0:1).map(h=>h.a+.06),.035,6);if(NOCARD){camFX.punch(t,c,[0],.22,4);camFX.shake(t,c,[0],26,4);}camFX.punch(t,c,MP.slice(1),.08,5);
   camFX.shake(t,c,(SP.shout||[]).map(i=>MP[i]+.05),14,5);
   if(card){c.sc=1.0;c.rot=0;}
-  K.flash+=K.pulses(t,[MP[1]].concat((SP.shout||[]).map(i=>MP[i])),9,.45,.25);
+  K.flash+=K.pulses(t,(NOCARD?[0]:[MP[1]]).concat((SP.shout||[]).map(i=>MP[i])),9,.45,.25);
 },
 };
 /* Satzteil-Zeilen: ältere Zeile wird dunkler, beide wandern langsam nach oben */

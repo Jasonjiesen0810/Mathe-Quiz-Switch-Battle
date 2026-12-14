@@ -1,13 +1,13 @@
 {
  "nr": 49,
  "name": "paper-fold",
- "part1_dur": 21.713,
- "part2_dur": 29.34,
+ "part1_dur": 23.544,
+ "part2_dur": 26.0,
  "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_paper/f_%04d.png",
  "frames_fps": 24,
  "overlay_html": "drafts/49a_fact-overlay.html",
  "part2_html": "drafts/49b_motivation.html",
- "voice1": "drafts/49_vo/el_prof2/voice.wav",
+ "voice1": "drafts/49_vo/teacher_full.wav",
  "voice1_at": 0.2,
  "voice2": "drafts/49_vo/part2_voice.wav",
  "voice2_at": 0.0,
@@ -46,7 +46,7 @@
  "music": "s13_disgracemode.mp3",
  "music_offset": 29.0,
  "music_vol": 0.38,
- "music_from": 0.1,
+ "music_from": 0.0,
  "scene": "paper",
  "part1_html": "drafts/49a_presentation.html"
 }

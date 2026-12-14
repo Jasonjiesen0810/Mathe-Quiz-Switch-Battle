@@ -1,14 +1,14 @@
 {
  "nr": 50,
  "name": "bamboo-roots",
- "part1_dur": 6.55,
- "part2_dur": 29.99,
+ "part1_dur": 7.96,
+ "part2_dur": 28.97,
  "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_bamboo/f_%04d.png",
  "frames_fps": 24,
  "overlay_html": "drafts/50a_fact-overlay.html",
  "part2_html": "drafts/50b_motivation.html",
- "voice1": "drafts/50_vo/el_prof/voice.wav",
- "voice1_at": 0.15,
+ "voice1": "drafts/50_vo/teacher_full.wav",
+ "voice1_at": 0.2,
  "voice2": "drafts/50_vo/part2_voice.wav",
  "voice2_at": 0.0,
  "sfx1": [
@@ -31,6 +31,7 @@
  "music": "s12_insonamia.mp3",
  "music_offset": 0,
  "music_vol": 0.38,
- "music_from": 0.1,
- "scene": "bamboo"
+ "music_from": 0.0,
+ "scene": "bamboo",
+ "part1_html": "drafts/50a_presentation.html"
 }

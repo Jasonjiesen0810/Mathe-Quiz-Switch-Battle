@@ -1,12 +1,12 @@
-VIDEO 48 – DOMINO ROAST · Format v2: schneller Wissensteil (realistisch, ohne Musik) → gesprochener Übergang → Roast
+VIDEO 48 – Format v2: ruhige Präsentation (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
 Stimmen: ElevenLabs "Chris" (Lehrer) + "Harry" (Übergang & Motivation) · Fakt: L. A. Whitehead, "Domino chain reaction", Am. J. Physics (1983); h(n)=5 mm×1,5^(n−1)
 === CAPTION ===
-A domino can knock over one 1.5x its size. Domino #29 would be taller than the Empire State Building. So why are you still staring at the big one?
+Each domino can topple one 1.5 times its size. Start with 5 mm and the 29th is taller than the Empire State Building. All of it started by a push so small, you'd laugh at it.
 === HASHTAGS ===
 #physics #funfact #dominoeffect #motivation #discipline
 === TIKTOK-SOUND ===
-Die ersten ca. 6–7 Sekunden (Wissensteil) bewusst OHNE Musik. Musik erst ab dem schwarzen Übergang (in der Vorschau: 180db). In TikTok den Sound erst ab dem Übergang einsetzen bzw. leise halten.
+Wissensteil bewusst OHNE Musik. Musik erst ab Harrys Einsatz (Teil 2), leise unter der Stimme.
 === SPRECHERTEXT ===
-LEHRER: A domino can knock over one one and a half times its size. Five millimeters. Nineteen centimeters. Five meters. Domino twenty-nine? Taller than the Empire State Building.
-ÜBERGANG (Harry): But nobody starts with the big one.
-HARRY: And you? You've been starting on Monday for three years! You've got the vision board. The motivation videos. The gym playlist. How many small dominoes did you push today? Zero! Oh, but you're planning. You've been planning since 2021, genius! Planning is not pushing! You're not lazy. You're scared the small push won't matter. It matters! Physics just proved it, dumbass! So here's your push. One task. Five minutes. Right now. Not tomorrow. Not after this video. Now. Save this. Then go push the damn domino!
+LEHRER (Chris): Here's a strange law of physics. A falling domino can knock over another domino, about one and a half times bigger. So let's start small. Five millimeters, about the size of a grain of rice. Domino number ten: nineteen centimeters. As tall as a water bottle. Domino eighteen: almost five meters. As tall as a giraffe. And domino twenty-nine? Taller than the Empire State Building. All of it, started by a push so small, you'd laugh at it.
+HARRY (Wiederholung): A push so small, you'd laugh at it... That's exactly why you never do it.
+HARRY: You want the big result. The body. The business. The money. But ten minutes a day? You laugh at that. One page? Too small. One workout? Too small. One call? Too small. So you do nothing. And nothing is the only thing guaranteed to stay small. Stop laughing at small pushes. Push one today. Then push the next. Save this. And push.

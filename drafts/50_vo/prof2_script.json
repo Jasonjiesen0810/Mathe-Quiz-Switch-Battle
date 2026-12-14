@@ -1,0 +1,16 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.02
+ },
+ "parts": [
+  "Bamboo is the fastest-growing plant on Earth.",
+  "Some species grow up to ninety-one centimeters in a single day.",
+  "That's almost four centimeters every hour.",
+  "A new shoot can reach twenty meters in just two months.",
+  "But before any of that, the plant spends years building its roots underground."
+ ]
+}

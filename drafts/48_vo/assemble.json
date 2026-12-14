@@ -1,90 +1,50 @@
 {
  "nr": 48,
  "name": "domino-roast",
- "part1_dur": 26.038,
- "part2_dur": 34.06,
+ "part1_dur": 30.89,
+ "part2_dur": 39.24,
  "base_video": "drafts/48_vo/build/base1.mp4",
  "overlay_html": "drafts/48a_fact-overlay.html",
- "part2_html": "drafts/48b_motivation.html",
- "voice1": "drafts/48_vo/teacher_full.wav",
+ "part2_html": "drafts/48b_motivation2.html",
+ "voice1": "drafts/48_vo/teacher3.wav",
  "voice1_at": 0.2,
- "voice2": "drafts/48_vo/part2_voice.wav",
+ "voice2": "drafts/48_vo/part2_voice3.wav",
  "voice2_at": 0.0,
  "sfx1": [
   [
-   1.96,
-   "tick",
-   0.55
+   2.14,
+   "whoosh",
+   0.22
   ],
   [
-   5.98,
-   "tick",
-   0.55
+   6.91,
+   "whoosh",
+   0.22
   ],
   [
-   10.8,
-   "tick",
-   0.55
+   12.59,
+   "whoosh",
+   0.22
   ],
   [
-   15.84,
-   "tick",
-   0.55
+   18.56,
+   "whoosh",
+   0.22
   ],
   [
-   20.32,
-   "tick",
-   0.55
+   23.54,
+   "whoosh",
+   0.22
   ],
   [
-   20.72,
-   "impact",
-   0.9
-  ],
-  [
-   6.58,
-   "brick",
-   0.3
-  ],
-  [
-   8.18,
-   "brick",
-   0.35
-  ],
-  [
-   9.78,
-   "brick",
-   0.4
-  ],
-  [
-   11.38,
-   "brick",
-   0.45
-  ],
-  [
-   12.98,
-   "brick",
-   0.5
-  ],
-  [
-   14.58,
-   "brick",
-   0.55
-  ],
-  [
-   16.18,
-   "brick",
-   0.6000000000000001
-  ],
-  [
-   17.78,
-   "brick",
-   0.65
+   27.99,
+   "whoosh",
+   0.22
   ]
  ],
  "music": "s2_180db_130.mp3",
  "music_offset": 0,
  "music_vol": 0.38,
  "music_from": 0.0,
- "part1_html": "drafts/48a_presentation.html"
+ "part1_html": "drafts/48a_presentation2.html"
 }

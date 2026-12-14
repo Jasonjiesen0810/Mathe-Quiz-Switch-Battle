@@ -1,46 +1,46 @@
 {
  "nr": 51,
  "name": "diamond-pressure",
- "part1_dur": 19.819,
- "part2_dur": 24.85,
+ "part1_dur": 24.52,
+ "part2_dur": 31.01,
  "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_diamond/f_%04d.png",
  "frames_fps": 24,
  "overlay_html": "drafts/51a_fact-overlay.html",
- "part2_html": "drafts/51b_motivation.html",
- "voice1": "drafts/51_vo/teacher_full.wav",
+ "part2_html": "drafts/51b_motivation2.html",
+ "voice1": "drafts/51_vo/teacher3.wav",
  "voice1_at": 0.2,
- "voice2": "drafts/51_vo/part2_voice.wav",
+ "voice2": "drafts/51_vo/part2_voice3.wav",
  "voice2_at": 0.0,
  "sfx1": [
   [
-   2.35,
-   "tick",
-   0.55
+   2.62,
+   "whoosh",
+   0.22
   ],
   [
-   4.75,
-   "tick",
-   0.55
+   5.39,
+   "whoosh",
+   0.22
   ],
   [
-   6.82,
-   "tick",
-   0.55
+   7.82,
+   "whoosh",
+   0.22
   ],
   [
-   13.22,
-   "tick",
-   0.55
+   15.1,
+   "whoosh",
+   0.22
   ],
   [
-   16.86,
-   "tick",
-   0.55
+   19.09,
+   "whoosh",
+   0.22
   ],
   [
-   17.25,
-   "shimmer",
-   0.9
+   21.51,
+   "whoosh",
+   0.22
   ]
  ],
  "music": "s2_180db_130.mp3",
@@ -48,5 +48,5 @@
  "music_vol": 0.38,
  "music_from": 0.0,
  "scene": "diamond",
- "part1_html": "drafts/51a_presentation.html"
+ "part1_html": "drafts/51a_presentation2.html"
 }

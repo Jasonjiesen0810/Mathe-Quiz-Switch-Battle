@@ -1,0 +1,13 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.0
+ },
+ "parts": [
+  "Bamboo can grow ninety-one centimeters in a single day.",
+  "But first, it spends years on its roots."
+ ]
+}

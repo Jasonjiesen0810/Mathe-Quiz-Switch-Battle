@@ -1,8 +1,8 @@
 {
  "nr": 50,
  "name": "bamboo-roots",
- "part1_dur": 22.06,
- "part2_dur": 37.39,
+ "part1_dur": 8.33,
+ "part2_dur": 37.92,
  "frames": "/tmp/claude-0/-home-user-Mathe-Quiz-Switch-Battle/94dee6c9-7104-5456-a9ec-5b4cfbb38a7f/scratchpad/r_bamboo/f_%04d.png",
  "frames_fps": 24,
  "overlay_html": "drafts/50a_fact-overlay.html",
@@ -13,27 +13,12 @@
  "voice2_at": 0.0,
  "sfx1": [
   [
-   3.45,
+   3.44,
    "whoosh",
    0.22
   ],
   [
-   7.75,
-   "whoosh",
-   0.22
-  ],
-  [
-   10.52,
-   "whoosh",
-   0.22
-  ],
-  [
-   14.49,
-   "whoosh",
-   0.22
-  ],
-  [
-   19.97,
+   6.23,
    "whoosh",
    0.22
   ]

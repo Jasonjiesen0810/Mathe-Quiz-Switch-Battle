@@ -1,4 +1,4 @@
-VIDEO 48 – Format v2: ruhige Präsentation (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
+VIDEO 48 – Format v2: kurze Einleitung ~8 s (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
 Stimmen: ElevenLabs "Chris" (Lehrer) + "Harry" (Übergang & Motivation) · Fakt: L. A. Whitehead, "Domino chain reaction", Am. J. Physics (1983); h(n)=5 mm×1,5^(n−1)
 === CAPTION ===
 Each domino can topple one 1.5 times its size. Start with 5 mm and the 29th is taller than the Empire State Building. All of it started by a push so small, you'd laugh at it.
@@ -7,6 +7,6 @@ Each domino can topple one 1.5 times its size. Start with 5 mm and the 29th is t
 === TIKTOK-SOUND ===
 Wissensteil bewusst OHNE Musik. Musik erst ab Harrys Einsatz (Teil 2), leise unter der Stimme.
 === SPRECHERTEXT ===
-LEHRER (Chris): Here's a strange law of physics. A falling domino can knock over another domino, about one and a half times bigger. So let's start small. Five millimeters, about the size of a grain of rice. Domino number ten: nineteen centimeters. As tall as a water bottle. Domino eighteen: almost five meters. As tall as a giraffe. And domino twenty-nine? Taller than the Empire State Building. All of it, started by a push so small, you'd laugh at it.
+LEHRER (Chris): A domino can knock over another one that's fifty percent bigger. Domino number twenty-nine? Taller than the Empire State Building. All of it, started by a push so small, you'd laugh at it.
 HARRY (Wiederholung): A push so small, you'd laugh at it... That's exactly why you never do it.
 HARRY: You want the big result. The body. The business. The money. But ten minutes a day? You laugh at that. One page? Too small. One workout? Too small. One call? Too small. So you do nothing. And nothing is the only thing guaranteed to stay small. Stop laughing at small pushes. Push one today. Then push the next. Save this. And push.

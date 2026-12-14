@@ -19,6 +19,9 @@ canvas{position:absolute;inset:0}
 .big.phrase{font-size:118px;letter-spacing:-3px;line-height:1.06;top:760px;padding:0 70px}
 svg.g{position:absolute;left:40px;top:600px;width:1000px;height:900px;overflow:visible}
 svg.g text{font-family:"Inter"}
+#st.bottom .big{top:1430px}#st.bottom svg.g{top:250px}#st.bottom .big.phrase{top:760px}
+#st.serif .big:not(.phrase){font-family:"ISerif";font-weight:400;font-style:italic;letter-spacing:-2px;font-size:230px}
+#st.clear #dim{display:none}
 </style>`);
 const W="#F4F4F4",K="#0b0b0b";
 /* Jede Form: fn(h) → SVG in px, Ursprung oben links, Höhe h, Breite = .w(h) */
@@ -64,7 +67,7 @@ function graphic(sl,i){
     return `<g class="it" id="it${i}_${j}" data-down="${down?1:0}"><g transform="translate(${tx},${y0})">${sh.fn(h)}</g>${dim}${nm}</g>`;});
   const tot=x-gap,sc=Math.min(1,960/tot);
   return `<svg class="g" viewBox="0 0 1000 900"><g transform="translate(${(1000-tot*sc)/2},${base*(1-sc)}) scale(${sc})"><line x1="-40" y1="${base}" x2="${tot+40}" y2="${base}" stroke="rgba(255,255,255,.6)" stroke-width="2.5"/>${parts.join("")}</g></svg>`;}
-document.body.insertAdjacentHTML("afterbegin",`<div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div id="veil"></div><div id="dim"></div>
+document.body.insertAdjacentHTML("afterbegin",`<div id="st" class="${D.layout||""}"><canvas id="cv" width="1080" height="1920"></canvas><div id="veil"></div><div id="dim"></div>
 ${D.slides.map((s,i)=>`<div class="slide" id="sl${i}"><div class="big${s.phrase?" phrase":""}">${s.big||""}</div>${s.items?graphic(s,i):""}</div>`).join("")}</div>`);
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=(t,a,b)=>clamp((t-a)/(b-a)),ease=u=>u*u*(3-2*u),$=id=>document.getElementById(id);
 const IM=[];let loaded=0;for(let i=1;i<=D.frames.count;i++){const im=new Image();im.onload=im.onerror=()=>loaded++;im.src=`${D.frames.dir}/f_${String(i).padStart(4,"0")}.png`;IM.push(im);}

@@ -1,0 +1,13 @@
+{
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "model": "eleven_multilingual_v2",
+ "settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.8,
+  "speed": 1.0
+ },
+ "parts": [
+  "A domino can knock over another one that's fifty percent bigger.",
+  "Domino number twenty-nine? Taller than the Empire State Building."
+ ]
+}

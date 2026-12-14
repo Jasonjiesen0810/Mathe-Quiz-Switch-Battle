@@ -1,4 +1,4 @@
-VIDEO 51 – Format v2: ruhige Präsentation (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
+VIDEO 51 – Format v2: kurze Einleitung ~8 s (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
 Stimmen: ElevenLabs "Chris" (Lehrer) + "Harry" (Übergang & Motivation) · Fakt: Diamantbildung im Erdmantel (ca. 140–190 km Tiefe, ca. 4,5–6 GPa ≈ 45.000 atm, Alter meist > 1 Mrd. Jahre)
 === CAPTION ===
 A diamond is the same carbon as your pencil. The difference? Pressure.
@@ -7,6 +7,6 @@ A diamond is the same carbon as your pencil. The difference? Pressure.
 === TIKTOK-SOUND ===
 Wissensteil bewusst OHNE Musik. Musik erst ab Harrys Einsatz (Teil 2), leise unter der Stimme.
 === SPRECHERTEXT ===
-LEHRER (Chris): Diamonds are made of pure carbon. The same element as the graphite in your pencil. The only real difference is pressure. About a hundred and fifty kilometers underground, carbon gets squeezed with around forty-five thousand times the pressure of our air. At around a thousand degrees Celsius. For millions of years. And the pencil becomes a diamond. So pressure doesn't destroy the carbon. It transforms it.
+LEHRER (Chris): Diamond and pencil graphite are the exact same carbon. The only difference is pressure. So pressure doesn't destroy the carbon. It transforms it.
 HARRY (Wiederholung): Pressure doesn't destroy you... It transforms you.
 HARRY: But you? You call everything pressure. The exam. The deadline. The workout. And the moment it gets heavy, you run. Same carbon as a diamond. Different pressure. You wanted to be a diamond without the pressure? Then stay a pencil. Next time it gets heavy, don't run. Stay one more hour. Save this. And stay.

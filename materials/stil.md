@@ -242,3 +242,8 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - **Präsentation schlicht und übersichtlich** (`drafts/lib/slides2.js`, Daten in `tools/build_pres2.py`): pro Satz nur EINE große Zahl + EINE genaue Größen-Grafik. Keine Untertitel, keine Vergleichsboxen, kein Schrittzähler, kein Balken.
 - **Genaue Grafiken:** Silhouetten in exakt richtigem Verhältnis (Werte in derselben Einheit), Maßlinien mit Zahlenwert, Name darunter; Tiefen (Wurzeln, Erdmantel) gehen unter die Grundlinie.
 - Lehrer in natürlichem Tempo (kein Beschleunigen mehr). Teil 2: `tools/build_part2.py`.
+### Feedback 14.12. (dritte Runde)
+- **Einleitung max. 7–8 s** (inkl. Brückensatz): 1–2 Fakt-Sätze, 1–2 Folien, dann sofort Harry. Die Erwartungsspanne ist sonst vorbei. (`tools/build_pres3.py`)
+- **Jedes Video eigenes Layout** (`layout` in slides2.js: Zahl oben / Zahl unten + Serif / ohne Abdunklung / Serif), damit sich die Videos nicht wiederholen.
+- **Aussprache prüfen:** jede Stimme per Whisper gegen das Skript abgleichen (`$SP/pron.py`); mehrdeutige Formulierungen ("one fifty percent" → klingt wie 150) umschreiben.
+- **Stimmen nie nach Zeitstempel schneiden** (ElevenLabs-Zeitstempel kommen bis zu 0,5 s zu spät → Wortanfang abgeschnitten, z. B. "…actly"). Immer nach echtem Sprechbeginn (Lautstärke) schneiden.

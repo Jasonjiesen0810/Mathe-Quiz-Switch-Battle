@@ -1,4 +1,4 @@
-VIDEO 49 – Format v2: ruhige Präsentation (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
+VIDEO 49 – Format v2: kurze Einleitung ~8 s (eine Zahl + genaue Größen-Grafik, ohne Musik) → Lehrer beendet den Satz → Harry wiederholt ihn mit neuer Bedeutung (laut, ruhig, langsam)
 Stimmen: ElevenLabs "Chris" (Lehrer) + "Harry" (Übergang & Motivation) · Rechnung: 0,1 mm × 2^n (Falz 7 ≈ 1,3 cm, Falz 23 ≈ 839 m > Burj Khalifa 828 m, Falz 42 ≈ 439.805 km > Mond 384.400 km)
 === CAPTION ===
 Fold paper 42 times and it reaches past the Moon. But most people never make it past fold three.
@@ -7,6 +7,6 @@ Fold paper 42 times and it reaches past the Moon. But most people never make it 
 === TIKTOK-SOUND ===
 Wissensteil bewusst OHNE Musik. Musik erst ab Harrys Einsatz (Teil 2), leise unter der Stimme.
 === SPRECHERTEXT ===
-LEHRER (Chris): A sheet of paper is about a tenth of a millimeter thick. Fold it once, and it's twice as thick. Fold it again, it doubles again. After ten folds, it's about ten centimeters. As tall as a coffee mug. After twenty folds, over a hundred meters. Taller than the Statue of Liberty. After thirty folds, it reaches the edge of space. And after forty-two folds, it reaches the Moon. But most people never make it past fold three.
+LEHRER (Chris): Fold a sheet of paper forty-two times, and it reaches the Moon. But most people never make it past fold three.
 HARRY (Wiederholung): Fold three... That's where you quit. Every single time.
 HARRY: The gym? Two weeks. The business? One bad month. The book? Chapter one. You fold three times, see nothing, and decide it doesn't work. Of course it looks like nothing at fold three. That's how doubling works. The magic doesn't start at fold three. It starts at fold thirty. And you've never seen fold thirty. Not once. So pick one thing. Ninety days. No quitting at three. Save this. And fold again.

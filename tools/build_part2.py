@@ -44,7 +44,8 @@ for n in [48,49,50,51]:
   iv,sr=rd(f"{d}/el_int3/voice.wav");iw=json.load(open(f"{d}/el_int3/words.json"))
   mv,sr2=rd(f"{d}/el_mot3/voice.wav");mw=json.load(open(f"{d}/el_mot3/words.json"));mp=json.load(open(f"{d}/el_mot3/parts.json"))["parts"]
   assert sr==sr2
-  cut=max(0,iw[0][1]-.03);iv=iv[int(cut*sr):];iw=[[w,round(a-cut,3),round(b-cut,3)] for w,a,b in iw]
+  win=int(sr*.01);e=np.sqrt(np.convolve(iv**2,np.ones(win)/win,"same"));on=np.argmax(e>0.03*e.max())/sr  # echter Sprechbeginn (Zeitstempel sind ungenau!)
+  cut=max(0,on-.04);iv=iv[int(cut*sr):];iw=[[w,round(max(0,a-cut),3),round(b-cut,3)] for w,a,b in iw];iw[0][1]=0.03
   ilen=iw[-1][2]+.85
   ms=[min(mw,key=lambda w:abs(w[1]-x))[1] for x in mp]
   T=ilen+len(mv)/sr+.6

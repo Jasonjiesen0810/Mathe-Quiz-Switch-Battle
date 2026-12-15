@@ -1,0 +1,110 @@
+SPRECHERTEXTE 53–56 MIT REGIEANWEISUNGEN (für NaturalReader / Gemini-Stimme)
+
+SO GEHT'S
+- Stimme: männlich, tief, ruhig, ein bisschen rau – so nah an Harry wie möglich. Für ALLE Texte dieselbe Stimme.
+- Tempo: eher langsam (etwa 0,9). Lieber zu langsam als zu schnell – ich kann es nachträglich straffen, aber nicht strecken.
+- Pro Video ZWEI Aufnahmen: (A) Unterbrechung, (B) Motivation. Also 8 Dateien.
+- Jede Aufnahme komplett, am Stück, ohne Musik. Format WAV (sonst MP3 in höchster Qualität).
+- Dateinamen bitte genau so: 53A.wav, 53B.wav, 54A.wav, 54B.wav, 55A.wav, 55B.wav, 56A.wav, 56B.wav
+- Text ab der Zeile nach "TEXT:" bis zum Strich einfügen (die Klammern [ ] gehören dazu, das sind die Regieanweisungen).
+- Hör kurz rein: Wenn ein Wort verschluckt oder komisch betont ist, einfach neu erzeugen. Ich prüfe danach jedes Wort automatisch.
+
+
+==================== 53 – RING-AUSBRUCH ====================
+
+53A – Unterbrechung (nach dem Pause-Symbol)
+TEXT:
+[firmly] Bro. [pause] What are you doing?
+------------------------------------------------------------
+
+53B – Motivation
+TEXT:
+[calm] That ball broke out of seven circles. Not because it was strong. [firmly] Because it never stopped moving.
+
+[disappointed] And you? You're still stuck in the first one.
+
+[serious] You want to study. You scroll instead. You want to train. You play one more round instead.
+
+[slowly] One episode becomes the whole night. One night becomes a lost semester. [quietly] And the circle gets a little smaller.
+
+[serious] Meanwhile, someone dumber than you just started. No perfect plan. [firmly] He just kept hitting the wall until it opened.
+
+[firmly] The gap only opens for the one who keeps moving. Someone is getting out. [intense] Why not you?
+
+[sad] Come on, bro... [firmly] you were never meant to stay inside.
+------------------------------------------------------------
+
+
+==================== 54 – WAIT FOR IT (PENDEL) ====================
+
+54A – Unterbrechung (nach dem schwarzen Bildschirm)
+TEXT:
+[calm] Hold on. [pause] [serious] Why are you still watching this?
+------------------------------------------------------------
+
+54B – Motivation
+TEXT:
+[calm] You waited ten seconds for a pattern. [serious] Your younger self has been waiting way longer.
+
+[softly] Remember him? The kid who said: one day, I'll be someone. He had plans for you.
+
+[disappointed] Now look at your day. Wake up. Scroll. Skip. Tomorrow. Again.
+
+[slowly] One skipped day becomes a week. One week becomes a year. [quietly] And he's still standing there. Waiting.
+
+[serious] If he could see you now, he wouldn't be angry. [sad] He'd be ashamed. [firmly] You were supposed to be his proof.
+
+[hopeful] But the same works the other way. One page. One workout. One real try. That's enough to make him proud again.
+
+[sad] Come on, bro... [firmly] don't make him wait forever.
+------------------------------------------------------------
+
+
+==================== 55 – WILL IT FILL IT? (WACHSENDER BALL) ====================
+
+55A – Unterbrechung (nach dem Pause-Symbol)
+TEXT:
+[firmly] Okay, stop. [pause] Look at what you're doing.
+------------------------------------------------------------
+
+55B – Motivation
+TEXT:
+[calm] Every hit made it just a little bigger. Not much. Just a little. [firmly] And look at it now.
+
+[serious] Now imagine your life three years from now. [disappointed] Same room. Same phone. Same excuses.
+
+[quietly] It never feels like falling behind. One lazy night. One skipped workout. It all feels comfortable.
+
+[serious] Researchers at Cornell asked people about their biggest regrets. Most weren't about what they did. [slowly] They were about what they never tried.
+
+[hopeful] But it grows the other way too. One page. One workout. One real meal. [firmly] Every small hit makes you bigger.
+
+[firmly] Three years will pass anyway. The question is who you are when they do.
+
+[sad] Come on, bro... [firmly] don't stay at almost.
+------------------------------------------------------------
+
+
+==================== 56 – MELODIE-BALL (FÜR ELISE) ====================
+
+56A – Unterbrechung (nach dem schwarzen Bildschirm)
+TEXT:
+[calm] You know every note of this song... [pause] [serious] but not your own plan?
+------------------------------------------------------------
+
+56B – Motivation
+TEXT:
+[calm] You knew that melody after three notes. [serious] The man who wrote it was losing his hearing.
+
+[slowly] Later, he couldn't hear his own music at all. [firmly] He kept writing anyway.
+
+[disappointed] And you? You can't finish one page because you're tired. You skip the gym because it's raining.
+
+[serious] One excuse becomes a habit. One habit becomes your whole life. [quietly] And it plays on repeat, like a song you're sick of.
+
+[hopeful] But a melody is just small notes at the right time. One page. One workout. One honest day.
+
+[firmly] He made music he couldn't even hear. [intense] And you can't start a life you can clearly see?
+
+[sad] Come on, bro... [firmly] play your own song.
+------------------------------------------------------------

@@ -259,3 +259,8 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - Motivation: den Zuschauer direkt ansprechen, konkrete Beispiele + **Metaphern und sprachliche Mittel** (Parallelismus "You know you could… Instead, you watch…", Bilder wie "Every scroll is a brick you didn't lay", Kontrast "Your phone isn't a window. It's a wall."). Inhalt greift die Simulation auf.
 - **Verbildlichung:** Metaphern als weiße Linien-Symbole (`icons` in roast.js: book, eye, hammer, brick, page, window, wall, ball, phone, pen), erscheinen genau beim Wort.
 - Bau: `tools/build_sat.py NN` → `tools/assemble_split.py drafts/NN_vo/assemble.json`.
+### Feedback 15.12. (nach Video 52)
+- **Kein "Save this. And go." / kein CTA am Ende.**
+- **Keine wörtlichen Befehle/Appelle** ("Put it down", "Hit the wall today") – klingt wie eine Mutter, die "Mach deine Hausaufgaben!" ruft. Stattdessen emotional berühren; der Hauptinhalt trägt. Ende z. B. "Come on, bro… don't waste your potential."
+- **Teil 1 ohne Musik**: nur eigene ruhige Satisfying-Klänge aus der Simulation (`tools/sat_audio.py`: Töne je Aufprall, Klicks, Plopp, sanfter Teppich, Tonband-Stopp bei der Pause). Eye of Ra erst ab dem Motivationsteil, direkt mit dem Drop.
+- **Simulation langsam und entspannt** (Entspannungsvideo). Linien-Kampf: Kugel ohne Linien ist raus (andere Kugel schneidet die letzte Linie) → nach 2–3 s bleiben 2–3 Kugeln, knappes Rennen. Seed per Suche wählen (`tools/sim_lines.js`).

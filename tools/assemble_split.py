@@ -32,6 +32,7 @@ def put(a, at, g=1.0):
 sh("ffmpeg", "-loglevel", "error", "-y", "-i", cfg["voice1"], "-af", "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=150,loudnorm=I=-17:TP=-2", "-ar", str(SR), f"{W}/v1.wav")
 sh("ffmpeg", "-loglevel", "error", "-y", "-i", cfg["voice2"], "-af", "highpass=f=80,acompressor=threshold=-22dB:ratio=4:attack=3:release=90,loudnorm=I=-13:TP=-1.5", "-ar", str(SR), f"{W}/v2.wav")
 put(load(f"{W}/v1.wav"), cfg["voice1_at"]); put(load(f"{W}/v2.wav"), D1 + cfg["voice2_at"])
+if cfg.get("bed1"): put(load(cfg["bed1"]), 0, cfg.get("bed1_gain", 1.0))  # eigene Klangspur Teil 1 (z. B. Satisfying-Töne)
 # SFX: Teil 1 manuell, Teil 2 automatisch aus dem HTML
 GAIN = {"whoosh": .45, "impact": .7, "thud": .5, "brick": .55, "pop": .32, "tick": .3, "ding": .35, "shimmer": .3, "riser": .4, "clang": .45, "swish": .45, "glass": .5, "shutter": .45, "scratch": .4, "heartbeat": .6, "clap": .45, "alarm": .35, "switch": .5}
 ev = [dict(n=n, at=a, v=v) for a, n, v in cfg.get("sfx1", [])]

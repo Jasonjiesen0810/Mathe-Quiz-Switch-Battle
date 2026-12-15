@@ -16,36 +16,24 @@ const STARS=Array.from({length:120},()=>[rnd()*1080,rnd()*1920,rnd()*1.6+.3,rnd(
 const C=[540,1020],R=440;
 /* ---------- Simulationen: precompute → Zustände je 1/60 s ---------- */
 const FR=[];const NF=Math.ceil(TP*FPS)+1;
-function simLines(){
-  const B=Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2+.3,d=180+rnd()*120,v=1700,va=rnd()*Math.PI*2;return{x:C[0]+Math.cos(a)*d,y:C[1]+Math.sin(a)*d,vx:Math.cos(va)*v,vy:Math.sin(va)*v,c:NEON[i],an:[]};});
-  const r=24;let t=0;
-  for(let f=0;f<NF;f++){
-    while(t<f/FPS){t+=DT;
-      B.forEach(b=>{b.x+=b.vx*DT;b.y+=b.vy*DT;const dx=b.x-C[0],dy=b.y-C[1],d=Math.hypot(dx,dy);
-        if(d+r>R){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;b.vx-=2*dot*nx;b.vy-=2*dot*ny;b.x=C[0]+nx*(R-r);b.y=C[1]+ny*(R-r);b.an.push([C[0]+nx*R,C[1]+ny*R]);}});
-      for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
-        if(d<2*r&&d>0){const nx=dx/d,ny=dy/d,p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;b.vx+=p*nx;b.vy+=p*ny;}const o=(2*r-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;}}
-      /* Linie bricht, wenn ein anderer Ball durch sie hindurchfliegt */
-      B.forEach((o,oi)=>B.forEach((b,bi)=>{if(oi===bi)return;b.an=b.an.filter(([ax,ay])=>{const ex=b.x-ax,ey=b.y-ay,L=ex*ex+ey*ey;let u=((o.x-ax)*ex+(o.y-ay)*ey)/L;u=clamp(u,0,.92);const px=ax+ex*u-o.x,py=ay+ey*u-o.y;return px*px+py*py>r*r*.004;});}));
-    }
-    FR.push(B.map(b=>({x:b.x,y:b.y,c:b.c,an:b.an.slice()})));}
-}
-function simGrow(){
+function simLines(){const r=simLinesCore(A.seed,{v:A.v||380,T:TP});r.FR.forEach(x=>FR.push(x));window.EV=r.EV;}
+function simGrow(){const EVG=window.EV=[];
   const b={x:C[0]+60,y:C[1]-200,vx:380,vy:0,r:22};const trail=[];let t=0,hue=0;
   for(let f=0;f<NF;f++){
-    while(t<f/FPS){t+=DT;b.vy+=2200*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;const dx=b.x-C[0],dy=b.y-C[1],d=Math.hypot(dx,dy);
-      if(d+b.r>R){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;if(dot>0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;const sp=Math.hypot(b.vx,b.vy),tgt=Math.max(sp,1500);b.vx*=tgt/sp;b.vy*=tgt/sp;b.r=Math.min(R*.93,b.r*1.075+1.5);}
+    while(t<f/FPS){t+=DT;b.vy+=1500*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;const dx=b.x-C[0],dy=b.y-C[1],d=Math.hypot(dx,dy);
+      if(d+b.r>R){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;if(dot>0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;const sp=Math.hypot(b.vx,b.vy),tgt=Math.max(sp,1100);b.vx*=tgt/sp;b.vy*=tgt/sp;b.r=Math.min(R*.93,b.r*1.075+1.5);EVG.push(["bounce",t,EVG.length]);}
         b.x=C[0]+nx*(R-b.r);b.y=C[1]+ny*(R-b.r);}}
     hue=(hue+2.2)%360;trail.push([b.x,b.y,b.r,hue]);if(trail.length>260)trail.shift();
     FR.push({x:b.x,y:b.y,r:b.r,h:hue,trail:trail.slice()});}
 }
 function simPend(){
-  const N=18,G=16;for(let f=0;f<NF;f++){const t=f/FPS;FR.push(Array.from({length:N},(_,i)=>{const fr=(24+i)/G;return .62*Math.cos(2*Math.PI*fr*t);}));}
+  const N=18,G=16;window.EV=[];for(let f=0;f<NF;f++){const t=f/FPS;FR.push(Array.from({length:N},(_,i)=>{const fr=(24+i)/G;return .62*Math.cos(2*Math.PI*fr*t);}));}
+  for(let i=0;i<N;i++){const fr=(24+i)/G;for(let k=0;;k++){const tt=(k+.5)/(2*fr);if(tt>TP)break;window.EV.push(["chime",tt,i]);}}
 }
-function simGalton(){
+function simGalton(){window.EV=[];
   const rows=13,sp=58,vs=50,top=520,n=300,rate=33,hop=.085;
   const balls=Array.from({length:n},(_,k)=>{let pos=0;const path=[0];for(let i=0;i<rows;i++){pos+=rnd()<.5?0:1;path.push(pos);}return{t0:k/rate+rnd()*.01,path,bin:pos};});
-  const order=[...balls].sort((a,b)=>a.t0-b.t0);const tEnd=b=>b.t0+(rows+1)*hop+.45;
+  const order=[...balls].sort((a,b)=>a.t0-b.t0);const tEnd=b=>b.t0+(rows+1)*hop+.45;order.forEach(b=>{if(tEnd(b)<TP)window.EV.push(["land",tEnd(b),b.bin]);});
   for(let f=0;f<NF;f++){const t=f/FPS;const binH=new Array(rows+1).fill(0);const out=[];
     order.forEach(b=>{if(t<b.t0)return;const k=(t-b.t0)/hop;
       if(k<rows){const i=Math.floor(k),u=k-i;const x0=540+(b.path[i]-i/2)*sp,x1=540+(b.path[i+1]-(i+1)/2)*sp;out.push([x0+(x1-x0)*u,top+i*vs+vs*u-Math.sin(u*Math.PI)*22,b.bin]);}
@@ -60,11 +48,14 @@ function drawSim(st,t){
   sx.setTransform(1,0,0,1,0,0);sx.fillStyle="#05060B";sx.fillRect(0,0,1080,1920);sx.shadowBlur=0;
   STARS.forEach(([x,y,s,p])=>{sx.globalAlpha=.25+.35*Math.sin(t*1.3+p*9)**2;sx.fillStyle="#fff";sx.fillRect(x,y,s,s);});sx.globalAlpha=1;
   if(A.sim!=="pend"&&A.sim!=="galton"){glowStroke("#fff",7,26);sx.beginPath();sx.arc(C[0],C[1],R+4,0,Math.PI*2);sx.stroke();}
-  if(A.sim==="lines"){st.forEach(b=>{glowStroke(b.c,1.6,6);sx.globalAlpha=.85;sx.beginPath();b.an.forEach(([ax,ay])=>{sx.moveTo(ax,ay);sx.lineTo(b.x,b.y);});sx.stroke();sx.globalAlpha=1;});
-    st.forEach(b=>{sx.shadowColor=b.c;sx.shadowBlur=30;sx.fillStyle=b.c;sx.beginPath();sx.arc(b.x,b.y,24,0,Math.PI*2);sx.fill();sx.shadowBlur=0;sx.strokeStyle="#fff";sx.lineWidth=5;sx.stroke();});
-    /* Punktestand unten */
-    st.forEach((b,i)=>{const x=165+i*150,y=1600;sx.fillStyle=b.c;sx.shadowColor=b.c;sx.shadowBlur=18;sx.beginPath();sx.arc(x-34,y-14,14,0,Math.PI*2);sx.fill();sx.shadowBlur=0;
-      sx.fillStyle="#fff";sx.font="800 46px Inter";sx.textAlign="left";sx.fillText(String(b.an.length),x-12,y+2);});}
+  if(A.sim==="lines"){st.forEach(b=>{if(!b.an.length)return;glowStroke(b.c,1.8,8);sx.globalAlpha=.9;sx.beginPath();b.an.forEach(([ax,ay])=>{sx.moveTo(ax,ay);sx.lineTo(b.x,b.y);});sx.stroke();sx.globalAlpha=1;});
+    st.forEach(b=>{if(b.alive){sx.shadowColor=b.c;sx.shadowBlur=30;sx.fillStyle=b.c;sx.beginPath();sx.arc(b.x,b.y,24,0,Math.PI*2);sx.fill();sx.shadowBlur=0;sx.strokeStyle="#fff";sx.lineWidth=5;sx.stroke();return;}
+      /* ausgeschieden: Ball platzt (Ring + Funken) */
+      const k=(t-b.tOut)/.6;if(k>1)return;sx.globalAlpha=1-k;sx.strokeStyle=b.c;sx.shadowColor=b.c;sx.shadowBlur=25;sx.lineWidth=6*(1-k)+1;sx.beginPath();sx.arc(b.x,b.y,24+90*Math.sqrt(k),0,Math.PI*2);sx.stroke();
+      for(let q=0;q<10;q++){const a=q/10*Math.PI*2,dd=30+130*Math.sqrt(k);sx.fillStyle=b.c;sx.beginPath();sx.arc(b.x+Math.cos(a)*dd,b.y+Math.sin(a)*dd,5*(1-k)+1,0,Math.PI*2);sx.fill();}sx.globalAlpha=1;sx.shadowBlur=0;});
+    /* Punktestand unten: Zahl der Linien, Ausgeschiedene durchgestrichen */
+    st.forEach((b,i)=>{const x=165+i*150,y=1600;sx.globalAlpha=b.alive?1:.3;sx.fillStyle=b.c;sx.shadowColor=b.c;sx.shadowBlur=b.alive?18:0;sx.beginPath();sx.arc(x-34,y-14,14,0,Math.PI*2);sx.fill();sx.shadowBlur=0;
+      sx.fillStyle="#fff";sx.font="800 46px Inter";sx.textAlign="left";sx.fillText(b.alive?String(b.an.length):"✕",x-12,y+2);sx.globalAlpha=1;});}
   if(A.sim==="grow"){st.trail.forEach(([x,y,r,h],i)=>{sx.strokeStyle=`hsla(${h},100%,62%,${(.25+.75*i/st.trail.length).toFixed(3)})`;sx.lineWidth=2.2;sx.beginPath();sx.arc(x,y,r,0,Math.PI*2);sx.stroke();});
     sx.shadowColor=`hsl(${st.h},100%,60%)`;sx.shadowBlur=40;sx.fillStyle=`hsl(${st.h},100%,60%)`;sx.beginPath();sx.arc(st.x,st.y,st.r,0,Math.PI*2);sx.fill();sx.shadowBlur=0;sx.strokeStyle="#fff";sx.lineWidth=5;sx.stroke();
     sx.fillStyle="#fff";sx.font="800 54px Inter";sx.textAlign="center";sx.fillText(Math.round(st.r/R*100)+"%",540,1600);}

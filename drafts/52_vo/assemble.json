@@ -4,10 +4,10 @@
  "part1_html": "drafts/52a_satisfy.html",
  "part2_html": "drafts/52b_motivation.html",
  "part1_dur": 10.71,
- "part2_dur": 32.52,
+ "part2_dur": 30.23,
  "voice1": "drafts/52_vo/bro.wav",
  "voice1_at": 9.03,
- "voice2": "drafts/52_vo/el_mot/voice.wav",
+ "voice2": "drafts/52_vo/el_mot2/voice.wav",
  "voice2_at": 0.0,
  "sfx1": [
   [
@@ -22,7 +22,9 @@
   ]
  ],
  "music": "s14_eye_of_ra.mp3",
- "music_offset": 42.29,
+ "music_offset": 52.95,
  "music_vol": 0.5,
- "music_from": -10.71
+ "music_from": 0.0,
+ "bed1": "drafts/52_vo/bed.wav",
+ "bed1_gain": 0.9
 }

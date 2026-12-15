@@ -1,0 +1,59 @@
+{
+ "ref": "materials/tts/ref_liam.wav",
+ "duration": "auto",
+ "tail": 0.3,
+ "takes": 3,
+ "lines": [
+  {
+   "id": "mot",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "You waited ten seconds for a pattern. Your younger self has been waiting way longer.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Remember him? The kid who said: one day, I'll be someone. He had plans for you.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Now look at your day. Wake up. Scroll. Skip. Tomorrow. Again.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "One skipped day becomes a week. One week becomes a year. And he's still standing there. Waiting.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "If he could see you now, he wouldn't be angry.",
+     "dir": "normal",
+     "pause": 0.35
+    },
+    {
+     "text": "He'd be ashamed. You were supposed to be his proof.",
+     "dir": "soft",
+     "pause": 0.75
+    },
+    {
+     "text": "But the same works the other way. One page. One workout. One real try. That's enough to make him proud again.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Come on, bro...",
+     "dir": "soft",
+     "pause": 0.35
+    },
+    {
+     "text": "don't make him wait forever.",
+     "dir": "intense",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

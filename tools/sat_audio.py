@@ -4,6 +4,7 @@ Klangteppich (sanfte Akkorde) + weicher Ton je Aufprall (Pentatonik, jede Kugel 
 + 'Plopp' beim Ausscheiden; bei tp bremst alles ab wie ein angehaltenes Tonband."""
 import json,sys,wave,numpy as np
 EV=json.load(open(sys.argv[1]));TP=float(sys.argv[2]);DUR=float(sys.argv[3]);out=sys.argv[4];SR=48000
+HARD=len(sys.argv)>5 and sys.argv[5]=="black"   # harter Schnitt statt Tonband-Stopp
 N=int(DUR*SR);t=np.arange(N)/SR;y=np.zeros(N,np.float32)
 # Tonband-Stopp: Geschwindigkeit fällt nach tp in 0,45 s auf 0
 spd=np.ones(N);m=t>=TP;spd[m]=np.clip(1-(t[m]-TP)/.45,0,1)**1.5
@@ -55,6 +56,8 @@ for e in EV:
   elif kind=="out":
     n=np.arange(int(.35*SR))/SR;f=420*np.exp(-n*4);put(np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-n*9)*.35,at)
     nz=np.random.default_rng(int(at*1000)).standard_normal(int(.08*SR));put(nz*np.exp(-np.arange(len(nz))/SR*60)*.08,at)
+if HARD:
+  i=int(TP*SR);y[i:]=0;y[max(0,i-int(.004*SR)):i]*=np.linspace(1,0,i-max(0,i-int(.004*SR)))
 y/=max(1,np.abs(y).max()/.9)
 w=wave.open(out,"wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y*32767).astype(np.int16).tobytes())
 print("bed",out,len(EV),"Ereignisse")

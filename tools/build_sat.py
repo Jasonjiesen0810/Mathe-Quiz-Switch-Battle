@@ -22,7 +22,7 @@ V={
   I(s=4,type="figure",pose="phone"),I(s=4,type="icons",items=[["think",4,"YOU"],["run",6,"HIM"],["wall",15,"IT OPENED"]]),
   I(s=5,type="figure",pose="stand"),I(s=5,type="pills",items=[["WHY NOT YOU?",14,"hot"]]),
   I(s=6,type="figure",pose="walk")]),
-54:dict(sim="pend",seed=54,tp=7.8,hook="WAIT FOR IT...",name="wait-for-it",bold=1,
+54:dict(sim="pend",seed=54,tp=7.8,hook="WAIT FOR IT...",name="wait-for-it",bold=1,cut="black",
   red=["year.","ashamed."],serif=["longer.","someone.","again.","waiting.","proof.","forever."],scenes=[
   I(s=0,type="figure",pose="phone"),I(s=0,type="icons",items=[["clock",3,"10 SECONDS"],["kid",9,"YOUNGER YOU"]]),
   I(s=1,type="figure",pose="droop"),I(s=1,type="icons",items=[["kid",3,"THE KID"],["trophy",13,"HIS PLANS"]]),
@@ -40,18 +40,30 @@ V={
   I(s=4,type="figure",pose="stand"),I(s=4,type="icons",items=[["page",8,"PAGE"],["run",10,"WORKOUT"],["meal",13,"REAL MEAL"]]),
   I(s=5,type="figure",pose="stand"),I(s=5,type="icons",items=[["clock",3,"TIME PASSES"],["mirror",9,"WHO ARE YOU?"]]),
   I(s=6,type="figure",pose="walk")]),
-56:dict(sim="melody",song="elise",v=560,tp=8.36,hook="GUESS THE SONG",name="melody-ball",bold=1,red=[],serif=[],scenes=[]),
+56:dict(sim="melody",song="elise",v=560,tp=8.36,hook="GUESS THE SONG",name="melody-ball",bold=1,cut="black",
+  red=["raining","repeat"],serif=["hearing","anyway","tired","life","time","see","song"],scenes=[
+  I(s=0,type="figure",pose="stand"),I(s=0,type="icons",items=[["note",6,"3 NOTES"],["ear",15,"GOING DEAF"]]),
+  I(s=1,type="figure",pose="stand"),I(s=1,type="icons",items=[["pen",11,"KEPT WRITING"]]),
+  I(s=2,type="figure",pose="phone"),I(s=2,type="icons",items=[["page",6,"ONE PAGE"],["bed",9,"TIRED"],["cloud",16,"RAINING"]]),
+  I(s=3,type="figure",pose="droop"),I(s=3,type="cards",items=[["EXCUSE","HABIT",4],["HABIT","LIFE",10],["SONG","ON REPEAT",15,"dark"]]),
+  I(s=4,type="figure",pose="stand"),I(s=4,type="icons",items=[["page",12,"PAGE"],["run",14,"WORKOUT"],["arrow",17,"HONEST DAY"]]),
+  I(s=5,type="figure",pose="stand"),I(s=5,type="pills",items=[["HE COULDN'T HEAR",6],["YOU CAN SEE",16,"hot"]]),
+  I(s=6,type="figure",pose="walk")]),
 }
-bro=json.load(open("materials/voice/bro/bro_fast_words.json"));BL=bro[-1][2]
+bro=json.load(open("materials/voice/bro/bro_fast_words.json"))
 for n in map(int,sys.argv[1:]):
-  v=V[n];d=f"drafts/{n}_vo";os.makedirs(d,exist_ok=True);TP=v.get("tp",9.0)
-  vs=.03;D1=round(TP+vs+BL+.05,2)
-  open(f"{d}/pw.js","w").write("window.PW="+json.dumps([[w,round(a+vs,3),round(b+vs,3)] for w,a,b in bro])+";")
-  open(f"drafts/{n}a_satisfy.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} satisfying</title></head><body>\n<script src="{n}_vo/pw.js"></script>\n<script>window.SAT={json.dumps(dict(sim=v["sim"],hook=v["hook"],tp=TP,dur=D1,seed=v.get("seed",n*7),v=v.get("v"),gap=v.get("gap"),gr=v.get("gr"),song=v.get("song")))};</script>\n<script src="../tools/sim_{v["sim"] if v["sim"] in ("rings","melody") else "lines"}.js"></script>\n<script src="lib/satisfy.js"></script>\n</body></html>\n')
-  shutil.copy("materials/voice/bro/bro_fast.wav",f"{d}/bro.wav")
+  v=V[n];d=f"drafts/{n}_vo";os.makedirs(d,exist_ok=True);TP=v.get("tp",9.0);CUT=v.get("cut","pause")
+  vs=.65 if CUT=="black" else .03   # schwarzer Schnitt: kurz Stille, dann der Satz
+  iw=f"{d}/{v.get('inter','cb_inter')}"
+  if os.path.exists(f"{iw}/words.json"):PWs=json.load(open(f"{iw}/words.json"));IWAV=f"{iw}/voice.wav"
+  else:PWs=bro;IWAV="materials/voice/bro/bro_fast.wav"
+  BL=PWs[-1][2];D1=round(TP+vs+BL+(.35 if CUT=="black" else .05),2)
+  open(f"{d}/pw.js","w").write("window.PW="+json.dumps([[w,round(a+vs,3),round(b+vs,3)] for w,a,b in PWs])+";")
+  open(f"drafts/{n}a_satisfy.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} satisfying</title></head><body>\n<script src="{n}_vo/pw.js"></script>\n<script>window.SAT={json.dumps(dict(sim=v["sim"],hook=v["hook"],tp=TP,dur=D1,seed=v.get("seed",n*7),v=v.get("v"),gap=v.get("gap"),gr=v.get("gr"),song=v.get("song"),cut=CUT))};</script>\n<script src="../tools/sim_{v["sim"] if v["sim"] in ("rings","melody") else "lines"}.js"></script>\n<script src="lib/satisfy.js"></script>\n</body></html>\n')
+  shutil.copy(IWAV,f"{d}/bro.wav")
   subprocess.run(["node","tools/sat_events.js",f"drafts/{n}a_satisfy.html",f"{d}/events.json"],check=True,env=dict(os.environ,NODE_PATH=subprocess.run(["npm","root","-g"],capture_output=True,text=True).stdout.strip()))
-  subprocess.run(["python3","tools/sat_audio.py",f"{d}/events.json",str(TP),str(D1),f"{d}/bed.wav"],check=True)
-  md=f"{d}/{v.get('mot','el_mot')}"
+  subprocess.run(["python3","tools/sat_audio.py",f"{d}/events.json",str(TP),str(D1),f"{d}/bed.wav",CUT],check=True)
+  md=f"{d}/{v.get('mot','cb_mot')}"
   if not os.path.exists(f"{md}/words.json"):print(n,"Teil1",D1,"– Motivationsstimme fehlt noch");continue
   mw=json.load(open(f"{md}/words.json"));mp=json.load(open(f"{md}/parts.json"))
   MP=[min(mw,key=lambda w:abs(w[1]-x))[1] for x in mp["parts"]];MP[0]=0.0
@@ -61,5 +73,5 @@ for n in map(int,sys.argv[1:]):
   open(f"drafts/{n}b_motivation.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} motivation</title></head><body>\n<script src="{n}_vo/mot_words.js"></script>\n<script>window.SPEC={json.dumps(spec,ensure_ascii=False)};</script>\n<script src="lib/roast.js"></script>\n<script src="lib/core.js"></script>\n</body></html>\n')
   cfg=dict(nr=n,name=v["name"],part1_html=f"drafts/{n}a_satisfy.html",part2_html=f"drafts/{n}b_motivation.html",part1_dur=D1,part2_dur=D2,
     voice1=f"{d}/bro.wav",voice1_at=TP+vs,voice2=f"{md}/voice.wav",voice2_at=0.0,
-    sfx1=[[TP,"scratch",0.7],[TP,"impact",0.6]],music="s14_eye_of_ra.mp3",music_offset=DROP-.05,music_vol=0.5,music_from=0.0,bed1=f"{d}/bed.wav",bed1_gain=.9)
+    sfx1=[] if CUT=="black" else [[TP,"scratch",0.7],[TP,"impact",0.6]],music="s14_eye_of_ra.mp3",music_offset=DROP-.05,music_vol=0.5,music_from=0.0,bed1=f"{d}/bed.wav",bed1_gain=.9)
   json.dump(cfg,open(f"{d}/assemble.json","w"),indent=1);print(n,"Teil1",D1,"Teil2",D2,"Musik ab",cfg["music_offset"])

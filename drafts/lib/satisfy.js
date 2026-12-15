@@ -94,8 +94,19 @@ function drawSim(st,t){
     st.balls.forEach(([x,y,bin])=>{const c=`hsl(${(bin/rows*280+190)%360},100%,62%)`;sx.fillStyle=c;sx.beginPath();sx.arc(x,y,6,0,Math.PI*2);sx.fill();});}
 }
 /* ---------- Bild zusammensetzen: Kamera, Pause-Effekte, Text ---------- */
+function seekBlack(t,k){
+  /* Variante "black": harter Schnitt auf Schwarz, kurze Stille, dann ruhiger Satz in der Mitte */
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#000";ctx.fillRect(0,0,1080,1920);
+  if(k<.07){ctx.globalAlpha=1-k/.07;ctx.filter="grayscale(1) brightness(.6)";ctx.drawImage(S,(hsh(9)-.5)*60,0);ctx.filter="none";ctx.globalAlpha=1;}
+  const ws=PW.map(w=>[w[0].replace(/\.\.\.$/,"…"),w[1]]);ctx.font="800 84px Inter";ctx.textAlign="left";
+  const lines=[[]];let lw=0;ws.forEach(w=>{const m=ctx.measureText(w[0]+" ").width;if(lw+m>900){lines.push([]);lw=0;}lines[lines.length-1].push([w,m]);lw+=m;});
+  const y0=960-(lines.length-1)*52;
+  lines.forEach((ln,li)=>{const tw=ln.reduce((a,b)=>a+b[1],0);let x=540-tw/2;ln.forEach(([w,m])=>{const u=clamp((k-w[1]+.03)/.22);if(u>0){ctx.save();ctx.globalAlpha=u;ctx.translate(x,y0+li*104+(1-eOut(u))*14);
+    ctx.fillStyle="#fff";ctx.shadowColor="rgba(255,255,255,.35)";ctx.shadowBlur=20;ctx.fillText(w[0],0,0);ctx.restore();}x+=m;});});
+}
 function seek(t){
   const paused=t>=TP,k=Math.max(0,t-TP),f=Math.min(FR.length-1,Math.round(Math.min(t,TP)*FPS));
+  if(paused&&A.cut==="black"){drawSim(FR[f],TP);seekBlack(t,k);return;}
   drawSim(FR[f],Math.min(t,TP));
   ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#000";ctx.fillRect(0,0,1080,1920);
   /* Kamera: vor der Pause langsame Fahrt, danach Punch + Shake + Push-in */

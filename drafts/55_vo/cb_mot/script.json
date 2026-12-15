@@ -1,0 +1,54 @@
+{
+ "ref": "materials/tts/ref_liam.wav",
+ "duration": "auto",
+ "tail": 0.3,
+ "takes": 3,
+ "lines": [
+  {
+   "id": "mot",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "Every hit made it just a little bigger. Not much. Just a little. And look at it now.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Now imagine your life three years from now. Same room. Same phone. Same excuses.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "It never feels like falling behind. One lazy night. One skipped workout. It all feels comfortable.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Researchers at Cornell asked people about their biggest regrets. Most weren't about what they did. They were about what they never tried.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "But it grows the other way too. One page. One workout. One real meal. Every small hit makes you bigger.",
+     "dir": "normal",
+     "pause": 0.75
+    },
+    {
+     "text": "Three years will pass anyway. The question is who you are when they do.",
+     "dir": "intense",
+     "pause": 0.75
+    },
+    {
+     "text": "Come on, bro...",
+     "dir": "soft",
+     "pause": 0.35
+    },
+    {
+     "text": "don't stay at almost.",
+     "dir": "intense",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

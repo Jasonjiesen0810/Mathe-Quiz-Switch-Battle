@@ -36,12 +36,11 @@ for e in EV:
     sig=sum(a*np.sin(2*np.pi*f*h*n)*np.exp(-n*h*.9) for h,a in ((1,1),(2,.45),(3,.2),(4,.1)))
     put(sig*env*.22,at)
   elif kind=="ring":
-    # Ring zerbricht: aufsteigender Glockenakkord (je Ebene höher) + weiches Glitzern
-    base=NOTES[e[2]%6]*(2 if e[2]>=6 else 1);n=np.arange(int(2.0*SR))/SR
-    for j,mul in enumerate((1,1.25,1.5,2)):
-      put(np.sin(2*np.pi*base*mul*n)*np.exp(-n*2.2)*np.clip(n/.006,0,1)*.07,at+j*.045)
-    nz=np.random.default_rng(int(at*1000)).standard_normal(int(.5*SR));sh=np.convolve(nz,np.ones(4)/4,'same')*np.exp(-np.arange(len(nz))/SR*7)
-    put(np.diff(np.concatenate([[0],sh]))*.05,at)
+    # Ring zerbricht: Glocken-Sound (earshot "heal/chime"), je Ebene einen Ganzton höher
+    import soundfile as _sf
+    ch,_sr=_sf.read("materials/sfx/chime.wav",dtype="float32");r=2**(2*e[2]/12)
+    sig=np.interp(np.arange(0,len(ch)-1,r),np.arange(len(ch)),ch)
+    put(sig*.45,at)
   elif kind=="chime":
     f=NOTES[e[2]%6]*(2 if e[2]>=9 else 1);n=np.arange(int(.7*SR))/SR;put(np.sin(2*np.pi*f*n)*np.exp(-n*7)*np.clip(n/.004,0,1)*.035,at)
   elif kind=="land":

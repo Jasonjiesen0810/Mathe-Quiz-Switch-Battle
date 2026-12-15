@@ -247,3 +247,8 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - **Jedes Video eigenes Layout** (`layout` in slides2.js: Zahl oben / Zahl unten + Serif / ohne Abdunklung / Serif), damit sich die Videos nicht wiederholen.
 - **Aussprache prüfen:** jede Stimme per Whisper gegen das Skript abgleichen (`$SP/pron.py`); mehrdeutige Formulierungen ("one fifty percent" → klingt wie 150) umschreiben.
 - **Stimmen nie nach Zeitstempel schneiden** (ElevenLabs-Zeitstempel kommen bis zu 0,5 s zu spät → Wortanfang abgeschnitten, z. B. "…actly"). Immer nach echtem Sprechbeginn (Lautstärke) schneiden.
+### Feedback 15.12.
+- **Im Motivationsteil keine Bilder aus dem Wissensteil** (kein 3D-Diamant, kein Foto) – nach dem Wechsel nur noch Strichmännchen, Untertitel, Pillen, große Wörter.
+- **Motivationstext emotional, nicht erklärend:** die Angst des Zuschauers konkret benennen, umdeuten ("That's not life trying to break you"), ehrlich ertappen ("Back to your phone. Back to your bed."), ein emotionaler Satz ("comfortable never made a diamond"), dann klare kleine Handlung ("One more page. One more rep.") und ein Zukunftsbild ("The person you want to become…").
+- Strichmännchen: Farben immer 6-stellig – Kurzform "#fff" machte hinteren Arm/Bein schwarz (jetzt in core.js abgefangen).
+- Große Wörter mittig unter der Figur (x 540, y 1620), nie rot.

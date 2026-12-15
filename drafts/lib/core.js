@@ -18,7 +18,7 @@ const C={white:"#F5F5F7",grey:"#8E8E93",dim:"#48484A",gold:"#F5B83D",red:"#FF453
 const LAB=V.theme==="lab";const MONO=V.theme==="mono"||LAB;if(MONO)Object.assign(C,{white:"#EDEDED",gold:"#FFFFFF",red:"#7A7A7A",grey:"#8A8A8A",dim:"#3C3C3C"});
 const FONT=MONO?"Inter":"Outfit";
 const txt=(parent,x,y,str,size,attrs={})=>{const e=el("text",Object.assign({x,y,"text-anchor":"middle",fill:C.white,"font-family":FONT,"font-weight":MONO?400:600,"font-size":size,"letter-spacing":size*(MONO?.16:.22)},attrs),parent);e.textContent=str;return e;};
-const mixHex=(a,b,x)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const X=p(a),Y=p(b);return"#"+X.map((v,i)=>Math.round(lerp(v,Y[i],clamp(x))).toString(16).padStart(2,"0")).join("");};
+const mixHex=(a,b,x)=>{const p=h=>{if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));};const X=p(a),Y=p(b);return"#"+X.map((v,i)=>Math.round(lerp(v,Y[i],clamp(x))).toString(16).padStart(2,"0")).join("");};
 const win=(t,a,b,fi=.45,fo=.35)=>eExpo(P(t,a,a+fi))*(1-eIO(P(t,b,b+fo)));
 const pulses=(t,list,decay=9,first=1,rest=.5)=>list.reduce((s,b,i)=>s+(t>=b?Math.exp(-(t-b)*decay)*(i?rest:first):0),0);
 const grid=(t,b0,bp,a,b,decay=9,every=1)=>{if(t<a||t>b+.5||t<b0)return 0;const k=Math.floor((t-b0)/bp);if(k%every)return 0;const bt=b0+k*bp;if(bt<a-.01)return 0;return Math.exp(-(t-bt)*decay);};

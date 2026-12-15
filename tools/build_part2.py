@@ -30,19 +30,21 @@ SC={
   I(s=4,type="figure",pose="angry"),I(s=4,type="pills",items=[["ROOTS",5,"hot"],["GROWTH",7]]),
   I(s=5,type="figure",pose="point"),I(s=5,type="pills",items=[["SAME TIME",4],["EVERY DAY",6],["ESPECIALLY NOW",8,"hot"]]),
   I(s=6,type="figure",pose="walk"),I(s=6,type="final",label="SAVE THIS")]),
-51:dict(red=["run."],serif=["diamond","pressure.","pressure?","pencil."],scenes=[
-  I(s=1,type="figure",pose="stand"),I(s=1,type="pills",items=[["THE EXAM",6],["THE DEADLINE",8],["THE WORKOUT",10]]),
-  I(s=2,type="figure",pose="run"),I(s=3,type="real"),
-  I(s=4,type="figure",pose="droop"),I(s=4,type="big",text="✎",j=11,size=1),
-  I(s=5,type="figure",pose="point"),I(s=5,type="timer",j=7,**{"from":"60:00"}),
-  I(s=6,type="figure",pose="walk"),I(s=6,type="final",label="SAVE THIS")]),
+51:dict(red=["run.","comfortable"],serif=["diamond.","pressure.","something.","stay."],scenes=[
+  I(s=1,type="figure",pose="droop"),I(s=1,type="pills",items=[["THE EXAM",1],["THE DEADLINE",6],["THE WORKOUT",8]]),
+  I(s=2,type="figure",pose="stand"),
+  I(s=3,type="figure",pose="point"),I(s=3,type="big",text="PRESSURE",j=2,size=140,x=540,y=1620),
+  I(s=4,type="figure",pose="run"),I(s=4,type="pills",items=[["PHONE",11,"strike"],["BED",15,"strike"]]),
+  I(s=5,type="figure",pose="droop"),I(s=5,type="big",text="COMFORT",j=1,size=150,x=540,y=1620),
+  I(s=6,type="figure",pose="angry"),I(s=6,type="pills",items=[["ONE MORE PAGE",6],["ONE MORE REP",9],["ONE MORE HOUR",12,"hot"]]),
+  I(s=7,type="figure",pose="walk"),
+  I(s=8,type="final",label="SAVE THIS")]),
 }
-SC[51]["scenes"]=[x for x in SC[51]["scenes"] if x["type"]!="big"]
-SC[51]["scenes"].insert(4,I(s=4,type="big",text="PENCIL",j=11,size=170))
+MOT={51:"el_mot4"}  # Video 51: emotionalerer Text (Feedback 15.12.)
 for n in [48,49,50,51]:
   d=f"drafts/{n}_vo"
   iv,sr=rd(f"{d}/el_int3/voice.wav");iw=json.load(open(f"{d}/el_int3/words.json"))
-  mv,sr2=rd(f"{d}/el_mot3/voice.wav");mw=json.load(open(f"{d}/el_mot3/words.json"));mp=json.load(open(f"{d}/el_mot3/parts.json"))["parts"]
+  md=f"{d}/{MOT.get(n,'el_mot3')}";mv,sr2=rd(f"{md}/voice.wav");mw=json.load(open(f"{md}/words.json"));mp=json.load(open(f"{md}/parts.json"))["parts"]
   assert sr==sr2
   win=int(sr*.01);e=np.sqrt(np.convolve(iv**2,np.ones(win)/win,"same"));on=np.argmax(e>0.03*e.max())/sr  # echter Sprechbeginn (Zeitstempel sind ungenau!)
   cut=max(0,on-.04);iv=iv[int(cut*sr):];iw=[[w,round(max(0,a-cut),3),round(b-cut,3)] for w,a,b in iw];iw[0][1]=0.03
@@ -56,7 +58,7 @@ for n in [48,49,50,51]:
   open(f"{d}/mot3_words.js","w").write("window.WORDS="+json.dumps(W)+";window.MP="+json.dumps(MP)+";")
   sc=SC[n];k=next(i for i,w in enumerate(iw) if w[0].endswith("..."))+1
   eg=[dict(serif=1,top=ECHO[n][0]["top"],**{"from":0,"to":k}),dict(top=ECHO[n][1]["top"],**{"from":k,"to":len(iw)})]
-  spec=dict(dur=round(T,2),seed=500+n,card=None,calm=1,echo=dict(n=len(iw),groups=eg),real=f"{n}_vo/still.png",realLabel="SAME CARBON",
+  spec=dict(dur=round(T,2),seed=500+n,card=None,calm=1,echo=dict(n=len(iw),groups=eg),
             red=sc["red"],serif=sc["serif"],shout=[],scenes=sc["scenes"],sfx=[[0.0,"impact",0.35]])
   open(f"drafts/{n}b_motivation2.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} motivation</title></head><body>\n<script src="{n}_vo/mot3_words.js"></script>\n<script>window.SPEC={json.dumps(spec,ensure_ascii=False)};</script>\n<script src="lib/roast.js"></script>\n<script src="lib/core.js"></script>\n</body></html>\n')
   print(n,"part2",spec["dur"],"echo",len(iw),"MP",MP)

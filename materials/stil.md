@@ -252,3 +252,10 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - **Motivationstext emotional, nicht erklärend:** die Angst des Zuschauers konkret benennen, umdeuten ("That's not life trying to break you"), ehrlich ertappen ("Back to your phone. Back to your bed."), ein emotionaler Satz ("comfortable never made a diamond"), dann klare kleine Handlung ("One more page. One more rep.") und ein Zukunftsbild ("The person you want to become…").
 - Strichmännchen: Farben immer 6-stellig – Kurzform "#fff" machte hinteren Arm/Bein schwarz (jetzt in core.js abgefangen).
 - Große Wörter mittig unter der Figur (x 540, y 1620), nie rot.
+## FORMAT „WHAT ARE YOU DOING?!“ (Feedback 15.12.) – ab Video 52
+- Teil 1 (~9 s): **satisfying Simulation ohne Sinn**, nur schön (Neon auf Schwarz – einzige Stelle mit Farbe), Hook-Titel oben ("WHO WILL WIN?"), App-Fortschrittsbalken. Vorlage `drafts/lib/satisfy.js` (lines / grow / pend / galton).
+- Dann **friert das Bild ein**: Pause-Symbol, Blitz, Kamera-Punch, Shake, Glitch-Streifen, Entsättigung + Unschärfe, Vignette → Harry: "Bro. What are you doing?" (Wort für Wort eingeblendet). Viel Kamera, viele Effekte.
+- **Musik: Eye of Ra** (`s14_eye_of_ra.mp3`), läuft ab Sekunde 0; der Drop (Song 0:53) liegt genau auf dem Schnitt zur Motivation.
+- Motivation: den Zuschauer direkt ansprechen, konkrete Beispiele + **Metaphern und sprachliche Mittel** (Parallelismus "You know you could… Instead, you watch…", Bilder wie "Every scroll is a brick you didn't lay", Kontrast "Your phone isn't a window. It's a wall."). Inhalt greift die Simulation auf.
+- **Verbildlichung:** Metaphern als weiße Linien-Symbole (`icons` in roast.js: book, eye, hammer, brick, page, window, wall, ball, phone, pen), erscheinen genau beim Wort.
+- Bau: `tools/build_sat.py NN` → `tools/assemble_split.py drafts/NN_vo/assemble.json`.

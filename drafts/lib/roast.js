@@ -5,6 +5,19 @@
    Untertitel: ganze Satzteile (max. 4 Wörter), zwei Zeilen gleichzeitig, wandern langsam; Labels nur im unteren Bereich (keine Überlappung). */
 (function(){
 const st=document.createElement("style");st.textContent=`.hl{font-weight:800;font-size:78px;text-transform:uppercase;letter-spacing:-1.5px;line-height:1.05;transition:none}.hl.card{font-size:92px;text-transform:none;letter-spacing:-2.5px}.hl .red{color:#FF453A;text-shadow:0 0 30px rgba(255,69,58,.5)}`;document.head.appendChild(st);
+
+/* Symbole (Linien-Grafik, 200×200 um 0,0) für bildliche Metaphern */
+const ICON={
+ book:'<path d="M-90,-60 Q-45,-80 0,-60 Q45,-80 90,-60 V70 Q45,50 0,70 Q-45,50 -90,70 Z M0,-60 V70"/>',
+ eye:'<path d="M-95,0 Q0,-90 95,0 Q0,90 -95,0 Z"/><circle cx="0" cy="0" r="30"/><circle cx="0" cy="0" r="10" fill="#fff"/>',
+ hammer:'<path d="M-70,-70 H40 L60,-40 H-70 Z"/><path d="M-5,-40 V90"/>',
+ brick:'<rect x="-95" y="-60" width="90" height="40" rx="4"/><rect x="5" y="-60" width="90" height="40" rx="4"/><rect x="-50" y="-10" width="90" height="40" rx="4" stroke-dasharray="10 8"/><rect x="-95" y="40" width="90" height="40" rx="4"/><rect x="5" y="40" width="90" height="40" rx="4"/>',
+ page:'<path d="M-65,-90 H35 L70,-55 V90 H-65 Z M35,-90 V-55 H70"/><path d="M-40,-30 H45 M-40,5 H45 M-40,40 H15" stroke-dasharray="6 10"/>',
+ window:'<rect x="-80" y="-90" width="160" height="180" rx="8"/><path d="M0,-90 V90 M-80,0 H80"/>',
+ wall:'<rect x="-90" y="-90" width="180" height="180" rx="6" fill="#fff" fill-opacity=".12"/><path d="M-90,-45 H90 M-90,0 H90 M-90,45 H90 M-30,-90 V-45 M30,-45 V0 M-30,0 V45 M30,45 V90 M-60,-45 V0 M60,0 V45"/>',
+ ball:'<circle cx="0" cy="0" r="85"/><circle cx="25" cy="30" r="16" fill="#fff"/><path d="M25,30 L-60,-60 M25,30 L60,-58 M25,30 L-84,10" stroke-width="3"/>',
+ phone:'<rect x="-55" y="-95" width="110" height="190" rx="20"/><path d="M-15,75 H15"/>',
+ pen:'<path d="M-70,80 L50,-40 L75,-15 L-45,105 Z M-70,80 L-80,110 L-45,105"/><path d="M-90,140 Q0,110 90,140" stroke-dasharray="1 0"/>'};
 const SP=window.SPEC,W=window.WORDS,MP=window.MP;
 const CARDN=SP.echo?SP.echo.n:SP.cardWords;                        // so viele Wörter gehören zur Karte
 /* Satzteile bilden */
@@ -28,12 +41,16 @@ build(K){const {el,txt,C,scene,makeFig,label,pill,GY}=K;const S=K.S={};
     if(sc.type==="timer")sc.el=txt(scene,700,1150,sc.from||"5:00",170,{fill:"#fff","font-weight":700,"letter-spacing":-4,opacity:0,filter:"url(#glowB)"});
     if(sc.type==="real"){sc.el=el("image",{href:SP.real,x:-200,y:-100,width:1480,height:2120,opacity:0,preserveAspectRatio:"xMidYMid slice"},scene);sc.lab=pill(scene,0,0,SP.realLabel||"",C.gold,560,30,84);sc.lab.x=540;sc.lab.y=1250;}
     if(sc.type==="final")sc.lab=pill(scene,0,0,sc.label||"SAVE THIS",C.gold,340,30,84);
+    if(sc.type==="icons")sc.els=sc.items.map(([nm,j,lab],n,arr)=>{const g=el("g",{opacity:0},scene);
+      g.innerHTML=`<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">${ICON[nm]}</g>`+(lab?`<text y="150" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="700" font-size="34" letter-spacing="5">${lab}</text>`:"");
+      const cols=arr.length;g.x=cols>1?(sc.x??740)+(n-(cols-1)/2)*290:(sc.x??760);g.y=sc.y??860;g.j=j;return g;});
   });
 },
 render(t,K){const {P,eIO,eOut,eBack,lerp,clamp,win,C,GY,S,camFX}={...K,S:K.S};
   const s=sIdx(t),card=(!NOCARD||!!SP.echo)&&t<MP[1]-.05;const nextT=i=>MP[i+1]??SP.dur;
   let realOn=false;
   (SP.scenes||[]).forEach(sc=>{const a=MP[sc.s],b=nextT(sc.s+(sc.span||0));
+    if(sc.type==="icons")sc.els.forEach(g=>K.popAt(g,t,wAt(sc.s,g.j),b-.08,sc.scale||1.3));
     if(sc.type==="pills")sc.els.forEach(g=>{const ta=wAt(sc.s,g.j);K.popAt(g,t,ta,b-.08,1.35);if(g.cut)g.cut.setAttribute("x2",-g.w/2+g.w*eOut(P(t,ta+.25,ta+.5)));});
     if(sc.type==="big"){const ta=wAt(sc.s,sc.j||0);const k=win(t,ta,b-.05,.12,.15);sc.el.setAttribute("opacity",k.toFixed(3));sc.el.setAttribute("transform",`translate(${(sc.x??700)*(1-(1.4-.4*eOut(P(t,ta,ta+.25))))},${(sc.y??1150)*(1-(1.4-.4*eOut(P(t,ta,ta+.25))))}) scale(${(1.4-.4*eOut(P(t,ta,ta+.25))).toFixed(3)})`);}
     if(sc.type==="timer"){const ta=wAt(sc.s,sc.j||0);sc.el.setAttribute("opacity",win(t,ta,b,.15,.2).toFixed(3));const sec=Math.max(0,300-Math.floor(Math.max(0,t-ta)));sc.el.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;}

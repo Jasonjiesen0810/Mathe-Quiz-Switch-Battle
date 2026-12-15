@@ -73,5 +73,5 @@ for n in map(int,sys.argv[1:]):
   open(f"drafts/{n}b_motivation.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} motivation</title></head><body>\n<script src="{n}_vo/mot_words.js"></script>\n<script>window.SPEC={json.dumps(spec,ensure_ascii=False)};</script>\n<script src="lib/roast.js"></script>\n<script src="lib/core.js"></script>\n</body></html>\n')
   cfg=dict(nr=n,name=v["name"],part1_html=f"drafts/{n}a_satisfy.html",part2_html=f"drafts/{n}b_motivation.html",part1_dur=D1,part2_dur=D2,
     voice1=f"{d}/bro.wav",voice1_at=TP+vs,voice2=f"{md}/voice.wav",voice2_at=0.0,
-    sfx1=[] if CUT=="black" else [[TP,"scratch",0.7],[TP,"impact",0.6],[TP,"tapestop",0.35]],music="s14_eye_of_ra.mp3",music_offset=DROP-.05,music_vol=0.5,music_from=0.0,bed1=f"{d}/bed.wav",bed1_gain=.9)
+    sfx1=[] if CUT=="black" else [[TP,"scratch",0.7],[TP,"impact",0.6]],music="s14_eye_of_ra.mp3",music_offset=DROP-.05,music_vol=0.5,music_from=0.0,bed1=f"{d}/bed.wav",bed1_gain=.9)
   json.dump(cfg,open(f"{d}/assemble.json","w"),indent=1);print(n,"Teil1",D1,"Teil2",D2,"Musik ab",cfg["music_offset"])

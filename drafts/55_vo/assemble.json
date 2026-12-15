@@ -3,11 +3,11 @@
  "name": "will-it-fill",
  "part1_html": "drafts/55a_satisfy.html",
  "part2_html": "drafts/55b_motivation.html",
- "part1_dur": 11.72,
- "part2_dur": 41.4,
+ "part1_dur": 11.06,
+ "part2_dur": 46.1,
  "voice1": "drafts/55_vo/bro.wav",
  "voice1_at": 8.85,
- "voice2": "drafts/55_vo/cb_mot/voice.wav",
+ "voice2": "drafts/55_vo/kb_mot/voice.wav",
  "voice2_at": 0.0,
  "sfx1": [
   [

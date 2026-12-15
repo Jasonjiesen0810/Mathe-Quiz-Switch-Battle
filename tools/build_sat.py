@@ -54,7 +54,7 @@ bro=json.load(open("materials/voice/bro/bro_fast_words.json"))
 for n in map(int,sys.argv[1:]):
   v=V[n];d=f"drafts/{n}_vo";os.makedirs(d,exist_ok=True);TP=v.get("tp",9.0);CUT=v.get("cut","pause")
   vs=.65 if CUT=="black" else .03   # schwarzer Schnitt: kurz Stille, dann der Satz
-  iw=f"{d}/{v.get('inter','cb_inter')}"
+  iw=f"{d}/{v.get('inter','kb_inter')}"
   if os.path.exists(f"{iw}/words.json"):PWs=json.load(open(f"{iw}/words.json"));IWAV=f"{iw}/voice.wav"
   else:PWs=bro;IWAV="materials/voice/bro/bro_fast.wav"
   BL=PWs[-1][2];D1=round(TP+vs+BL+(.35 if CUT=="black" else .05),2)
@@ -63,7 +63,7 @@ for n in map(int,sys.argv[1:]):
   shutil.copy(IWAV,f"{d}/bro.wav")
   subprocess.run(["node","tools/sat_events.js",f"drafts/{n}a_satisfy.html",f"{d}/events.json"],check=True,env=dict(os.environ,NODE_PATH=subprocess.run(["npm","root","-g"],capture_output=True,text=True).stdout.strip()))
   subprocess.run(["python3","tools/sat_audio.py",f"{d}/events.json",str(TP),str(D1),f"{d}/bed.wav",CUT],check=True)
-  md=f"{d}/{v.get('mot','cb_mot')}"
+  md=f"{d}/{v.get('mot','kb_mot')}"
   if not os.path.exists(f"{md}/words.json"):print(n,"Teil1",D1,"– Motivationsstimme fehlt noch");continue
   mw=json.load(open(f"{md}/words.json"));mp=json.load(open(f"{md}/parts.json"))
   MP=[min(mw,key=lambda w:abs(w[1]-x))[1] for x in mp["parts"]];MP[0]=0.0

@@ -1,0 +1,60 @@
+{
+ "voice": "af_bella",
+ "speed": 0.95,
+ "sentence_pause": 0.38,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "mot",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "You waited ten seconds for a pattern. Your younger self has been waiting way longer.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Remember him? The kid who said: one day, I'll be someone. He had plans for you.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Now look at your day. Wake up. Scroll. Skip. Tomorrow. Again.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "One skipped day becomes a week. One week becomes a year. And he's still standing there. Waiting.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "If he could see you now, he wouldn't be angry.",
+     "speed": 0.95,
+     "pause": 0.3
+    },
+    {
+     "text": "He'd be ashamed. You were supposed to be his proof.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "But the same works the other way. One page. One workout. One real try. That's enough to make him proud again.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Come on, bro...",
+     "speed": 0.86,
+     "pause": 0.45
+    },
+    {
+     "text": "don't make him wait forever.",
+     "speed": 0.95,
+     "pause": 0.2
+    }
+   ]
+  }
+ ]
+}

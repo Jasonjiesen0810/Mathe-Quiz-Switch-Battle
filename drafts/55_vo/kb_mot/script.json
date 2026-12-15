@@ -1,0 +1,55 @@
+{
+ "voice": "af_bella",
+ "speed": 0.95,
+ "sentence_pause": 0.38,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "mot",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "Every hit made it just a little bigger. Not much. Just a little. And look at it now.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Now imagine your life three years from now. Same room. Same phone. Same excuses.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "It never feels like falling behind. One lazy night. One skipped workout. It all feels comfortable.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Researchers at Cornell asked people about their biggest regrets. Most weren't about what they did. They were about what they never tried.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "But it grows the other way too. One page. One workout. One real meal. Every small hit makes you bigger.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Three years will pass anyway. The question is who you are when they do.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Come on, bro...",
+     "speed": 0.86,
+     "pause": 0.45
+    },
+    {
+     "text": "don't stay at almost.",
+     "speed": 0.95,
+     "pause": 0.2
+    }
+   ]
+  }
+ ]
+}

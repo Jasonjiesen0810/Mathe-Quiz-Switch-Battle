@@ -1,0 +1,20 @@
+{
+ "voice": "af_bella",
+ "speed": 0.95,
+ "sentence_pause": 0.38,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "inter",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "You know every note of this song... but not your own plan?",
+     "speed": 0.95,
+     "pause": 0.1
+    }
+   ]
+  }
+ ]
+}

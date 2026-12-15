@@ -1,0 +1,20 @@
+{
+ "voice": "af_bella",
+ "speed": 0.95,
+ "sentence_pause": 0.38,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "inter",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "Bro. What are you doing?",
+     "speed": 0.95,
+     "pause": 0.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "voice": "af_bella",
+ "speed": 0.95,
+ "sentence_pause": 0.38,
+ "duration": "auto",
+ "tail": 0.3,
+ "lines": [
+  {
+   "id": "mot",
+   "at": 0.0,
+   "parts": [
+    {
+     "text": "That ball broke out of seven circles. Not because it was strong. Because it never stopped moving.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "And you? You're still stuck in the first one.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "You want to study. You scroll instead. You want to train. You play one more round instead.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "One episode becomes the whole night. One night becomes a lost semester. And the circle gets a little smaller.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Meanwhile, someone dumber than you just started. No perfect plan. He just kept hitting the wall until it opened.",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "The gap only opens for the one who keeps moving. Someone is getting out. Why not you?",
+     "speed": 0.95,
+     "pause": 0.7
+    },
+    {
+     "text": "Come on, bro...",
+     "speed": 0.86,
+     "pause": 0.45
+    },
+    {
+     "text": "you were never meant to stay inside.",
+     "speed": 0.95,
+     "pause": 0.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "nr": 53,
+ "name": "ring-escape",
+ "part1_html": "drafts/53a_satisfy.html",
+ "part2_html": "drafts/53b_motivation.html",
+ "part1_dur": 11.61,
+ "part2_dur": 38.6,
+ "voice1": "drafts/53_vo/bro.wav",
+ "voice1_at": 9.879999999999999,
+ "voice2": "drafts/53_vo/cb_mot/voice.wav",
+ "voice2_at": 0.0,
+ "sfx1": [
+  [
+   9.85,
+   "scratch",
+   0.7
+  ],
+  [
+   9.85,
+   "impact",
+   0.6
+  ]
+ ],
+ "music": "s14_eye_of_ra.mp3",
+ "music_offset": 52.95,
+ "music_vol": 0.5,
+ "music_from": 0.0,
+ "bed1": "drafts/53_vo/bed.wav",
+ "bed1_gain": 0.9
+}

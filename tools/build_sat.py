@@ -20,7 +20,7 @@ V={
   I(s=2,type="figure",pose="phone"),I(s=2,type="icons",items=[["phone",5,"SCROLL"],["pad",15,"ONE MORE ROUND"]]),
   I(s=3,type="figure",pose="droop"),I(s=3,type="cards",items=[["EPISODE","ALL NIGHT",5],["NIGHT","SEMESTER",11],["CIRCLE","SMALLER",18,"dark"]]),
   I(s=4,type="figure",pose="phone"),I(s=4,type="icons",items=[["think",4,"YOU"],["run",6,"HIM"],["wall",15,"IT OPENED"]]),
-  I(s=5,type="figure",pose="stand"),I(s=5,type="pills",items=[["WHY NOT YOU?",14,"hot"]]),
+  I(s=5,type="figure",pose="stand"),I(s=5,type="icons",items=[["arrow",9,"KEEP MOVING"]]),
   I(s=6,type="figure",pose="walk")]),
 54:dict(sim="pend",seed=54,tp=7.8,hook="WAIT FOR IT...",name="wait-for-it",bold=1,cut="black",
   red=["year.","ashamed."],serif=["longer.","someone.","again.","waiting.","proof.","forever."],scenes=[

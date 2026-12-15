@@ -1,0 +1,19 @@
+{
+ "nr": 56,
+ "name": "melody-ball",
+ "part1_html": "drafts/56a_satisfy.html",
+ "part2_html": "drafts/56b_motivation.html",
+ "part1_dur": 12.34,
+ "part2_dur": 39.4,
+ "voice1": "drafts/56_vo/bro.wav",
+ "voice1_at": 9.01,
+ "voice2": "drafts/56_vo/cb_mot/voice.wav",
+ "voice2_at": 0.0,
+ "sfx1": [],
+ "music": "s14_eye_of_ra.mp3",
+ "music_offset": 52.95,
+ "music_vol": 0.5,
+ "music_from": 0.0,
+ "bed1": "drafts/56_vo/bed.wav",
+ "bed1_gain": 0.9
+}

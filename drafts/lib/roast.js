@@ -50,7 +50,7 @@ phrases.forEach((p,i)=>{const nx2=phrases[i+2];const a=p[0][1]-.06;const b=nx2?n
   if(SP.bold){/* Stil wie Referenz: kleine Vorzeile + riesiges Schlüsselwort mit rotem Versatzschatten */
     const last=p[p.length-1];const isKey=KEYW(last);const k=last[0].toLowerCase().replace(/[^a-z0-9']/g,"");
     const small=(isKey?p.slice(0,-1):p).map(w=>({t:w[0],sm:1}));
-    const ln=[];if(small.length)ln.push(small);if(isKey)ln.push([{t:last[0].toUpperCase(),big:1,red:(SP.red||[]).includes(k)?1:0,fs:Math.min(176,Math.round(1500/Math.max(4,last[0].length)))}]);
+    const ln=[];if(small.length)ln.push(small);if(isKey)ln.push([{t:last[0].toUpperCase(),big:1,red:(SP.red||[]).includes(k)?1:0,fs:Math.min(176,Math.round(1320/Math.max(4,last[0].length)))}]);
     HEADS.push({a:(NOCARD&&!SP.echo&&i===0)?-1:a,b:phrases[i+1]?phrases[i+1][0][1]-.12:b,top:SP.headTop??250,lines:ln,ph:1});}
   else HEADS.push({a:(NOCARD&&!SP.echo&&i===0)?-1:a,b,top:470,lines:[toks],ph:1});});
 const sIdx=t=>{let k=0;MP.forEach((m,i)=>{if(t>=m-.02)k=i;});return k;};

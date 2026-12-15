@@ -38,7 +38,7 @@ V={
   I(s=2,type="figure",pose="phone"),I(s=2,type="cards",items=[["NIGHT","LAZY",8,"dark"],["WORKOUT","SKIPPED",11],["FEELING","COMFY",15,"dark"]]),
   I(s=3,type="figure",pose="droop"),I(s=3,type="bars",title="BIGGEST REGRETS",src="Gilovich & Medvec, Cornell (1995)",items=[["DID",.3,14,0],["NEVER TRIED",.95,21,1]]),
   I(s=4,type="figure",pose="stand"),I(s=4,type="icons",items=[["page",8,"PAGE"],["run",10,"WORKOUT"],["meal",13,"REAL MEAL"]]),
-  I(s=5,type="figure",pose="stand"),I(s=5,type="icons",items=[["clock",3,"TIME PASSES"],["mirror",9,"WHO ARE YOU?"]]),
+  I(s=5,type="figure",pose="stand"),I(s=5,type="icons",items=[["clock",3,"TIME"],["mirror",9,"WHO?"]]),
   I(s=6,type="figure",pose="walk")]),
 56:dict(sim="melody",song="elise",v=560,tp=8.36,hook="GUESS THE SONG",name="melody-ball",bold=1,cut="black",
   red=["raining","repeat"],serif=["hearing","anyway","tired","life","time","see","song"],scenes=[

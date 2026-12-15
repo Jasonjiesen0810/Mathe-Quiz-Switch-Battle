@@ -264,3 +264,16 @@ Pipeline: `tools/eleven.py` (Stimme + Wort-Zeitstempel) → Blender-Frames → `
 - **Keine wörtlichen Befehle/Appelle** ("Put it down", "Hit the wall today") – klingt wie eine Mutter, die "Mach deine Hausaufgaben!" ruft. Stattdessen emotional berühren; der Hauptinhalt trägt. Ende z. B. "Come on, bro… don't waste your potential."
 - **Teil 1 ohne Musik**: nur eigene ruhige Satisfying-Klänge aus der Simulation (`tools/sat_audio.py`: Töne je Aufprall, Klicks, Plopp, sanfter Teppich, Tonband-Stopp bei der Pause). Eye of Ra erst ab dem Motivationsteil, direkt mit dem Drop.
 - **Simulation langsam und entspannt** (Entspannungsvideo). Linien-Kampf: Kugel ohne Linien ist raus (andere Kugel schneidet die letzte Linie) → nach 2–3 s bleiben 2–3 Kugeln, knappes Rennen. Seed per Suche wählen (`tools/sim_lines.js`).
+
+## Feedback 15.12 – Referenz "Steinchen über Wasser" (Motivationsteil)
+- EINE Metapher zieht sich durch das ganze Video und wird am Ende wieder aufgegriffen (Callback).
+- Konkrete Alltagsbeispiele statt Theorie: lernen → scrollen, trainieren → zocken, echtes Essen → Fastfood.
+- Eskalation: "eine Folge wird zur ganzen Nacht, eine Nacht zum verlorenen Semester" (Karten mit Kopfzeile).
+- Höchstens EIN kurzer, echter Fakt/Studie mit Quelle im Bild (z. B. Balkendiagramm), nie belehrend.
+- Wendepunkt: "es funktioniert auch andersrum" – kleine gute Schritte, dann emotionales Ende.
+- Text: kleine Vorzeile + riesiges Schlüsselwort (weiß mit rotem Versatzschatten, oder rot) → roast.js `bold:1`.
+- Neue Bausteine: `cards`, `bars`, Icons pad/meal/cal/cal3/clock/kid/bed/mirror/trophy/seed/run/arrow/think/ring/loop.
+
+## Idee 15.12 – Melodie-Ball (Teil 1)
+- Jeder Aufprall = nächste Note, an der Aufprallstelle leuchtet ein Block auf (tools/sim_melody.js, sim "melody").
+- Nur GEMEINFREIE Melodien (Klassik, Volkslieder). Aktuelle TikTok-Hits sind urheberrechtlich geschützt – auch nachgespielt.

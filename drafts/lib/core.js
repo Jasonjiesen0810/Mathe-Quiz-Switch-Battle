@@ -55,6 +55,9 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:"Outfit",syste
 svg{position:absolute;inset:0}
 .hl{position:absolute;left:70px;width:880px;text-align:center;color:#F5F5F7;font-weight:800;font-size:84px;line-height:1.06;letter-spacing:-.5px;text-shadow:0 0 28px rgba(255,255,255,.18)}
 .hl .ln{display:block;white-space:nowrap}
+.hl .w.sm{font-size:64px;font-weight:700;text-transform:lowercase;letter-spacing:-1px}
+.hl .w.big{font-weight:900;letter-spacing:-3px;line-height:1.05;color:#fff;text-shadow:6px 7px 0 rgba(255,69,58,.9),0 0 34px rgba(255,255,255,.4)}
+.hl .w.big.red{color:#FF453A;text-shadow:0 0 40px rgba(255,69,58,.7),5px 6px 0 rgba(120,0,0,.9)}
 .hl.hook{font-size:118px;line-height:1.02;letter-spacing:-1px}
 .hl .w{display:inline-block;margin:0 .13em;will-change:transform,opacity,filter}
 .hl .gold{color:#F5B83D;text-shadow:0 0 32px rgba(245,184,61,.45)}
@@ -207,7 +210,7 @@ const popAt=(g,t,a,b,base=1)=>{sfx("pop",a,.6);const k=eBack(P(t,a,a+.4))*(1-eIO
 const heads=document.getElementById("heads");
 V.HEADS.forEach(h=>{const d=document.createElement("div");d.className="hl"+(h.hook?" hook":"")+(h.top>=700?" card":"");d.style.top=(h.top||290)+"px";h.words=[];
   h.lines.forEach(line=>{const ln=document.createElement("span");ln.className="ln";
-    line.forEach(tok=>{const o=typeof tok==="string"?{t:tok}:tok;const w=document.createElement("span");w.className="w"+(o.gold?" gold":"")+(o.red?" red":"")+(o.mark?" mark":"");
+    line.forEach(tok=>{const o=typeof tok==="string"?{t:tok}:tok;const w=document.createElement("span");w.className="w"+(o.gold?" gold":"")+(o.red?" red":"")+(o.mark?" mark":"")+(o.big?" big":"")+(o.sm?" sm":"");if(o.fs)w.style.fontSize=o.fs+"px";
       if(o.mark){w.innerHTML='<i></i><span>'+o.t+'</span>';w.bar=w.querySelector("i");w.txt=w.querySelector("span");}else w.textContent=o.t;
       ln.appendChild(w);h.words.push(w);});d.appendChild(ln);});heads.appendChild(d);});
 (V.LABELS||[]).forEach(l=>{const d=document.createElement("div");d.className="label"+(LAB?" lab":"");d.style.top=(l.top||540)+"px";d.textContent=l.text;heads.appendChild(d);l.el=d;});

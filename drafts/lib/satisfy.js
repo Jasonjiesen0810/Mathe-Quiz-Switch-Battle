@@ -14,6 +14,7 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),P=(t,a,b)=>clamp((t-a)/(b-a))
 const NEON=["#FF4FD8","#FFD43B","#4DE3FF","#7C6CFF","#3DFFA8","#FF6B4A"];
 const STARS=Array.from({length:120},()=>[rnd()*1080,rnd()*1920,rnd()*1.6+.3,rnd()]);
 const C=[540,1020],R=440;
+const hsh=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s);};
 /* ---------- Simulationen: precompute → Zustände je 1/60 s ---------- */
 const FR=[];const NF=Math.ceil(TP*FPS)+1;
 function simLines(){const r=simLinesCore(A.seed,{v:A.v||380,T:TP});r.FR.forEach(x=>FR.push(x));window.EV=r.EV;}
@@ -21,7 +22,7 @@ function simGrow(){const EVG=window.EV=[];
   const b={x:C[0]+60,y:C[1]-200,vx:380,vy:0,r:22};const trail=[];let t=0,hue=0;
   for(let f=0;f<NF;f++){
     while(t<f/FPS){t+=DT;b.vy+=1500*DT;b.x+=b.vx*DT;b.y+=b.vy*DT;const dx=b.x-C[0],dy=b.y-C[1],d=Math.hypot(dx,dy);
-      if(d+b.r>R){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;if(dot>0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;const sp=Math.hypot(b.vx,b.vy),tgt=Math.max(sp,1100);b.vx*=tgt/sp;b.vy*=tgt/sp;b.r=Math.min(R*.93,b.r*1.075+1.5);EVG.push(["bounce",t,EVG.length]);}
+      if(d+b.r>R){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;if(dot>0){b.vx-=2*dot*nx;b.vy-=2*dot*ny;const sp=Math.hypot(b.vx,b.vy),tgt=Math.max(sp,1100);b.vx*=tgt/sp;b.vy*=tgt/sp;b.r=Math.min(R*.985,b.r*(A.gr||1.075)+1.5);EVG.push(["bounce",t,EVG.length]);}
         b.x=C[0]+nx*(R-b.r);b.y=C[1]+ny*(R-b.r);}}
     hue=(hue+2.2)%360;trail.push([b.x,b.y,b.r,hue]);if(trail.length>260)trail.shift();
     FR.push({x:b.x,y:b.y,r:b.r,h:hue,trail:trail.slice()});}
@@ -41,13 +42,15 @@ function simGalton(){window.EV=[];
       else{const x=540+(b.bin-rows/2)*sp;out.push([x,1680-binH[b.bin]*9.5,b.bin]);binH[b.bin]++;}});
     FR.push({balls:out,rows,sp,vs,top});}
 }
-({lines:simLines,grow:simGrow,pend:simPend,galton:simGalton})[A.sim]();
+function simRings(){const r=simRingsCore(A.seed,{v:A.v||500,gap:A.gap||1.4,T:TP});r.FR.forEach(x=>FR.push(x));window.EV=r.EV;window.RGAP=r.gap;}
+function simMelody(){const r=simMelodyCore(A.song||"elise",{T:TP,v:A.v||560});r.FR.forEach(x=>FR.push(x));window.EV=r.EV;window.MBL=r.blocks;}
+({melody:simMelody,rings:simRings,lines:simLines,grow:simGrow,pend:simPend,galton:simGalton})[A.sim]();
 /* ---------- Zeichnen der Simulation ---------- */
 function glowStroke(c,w,b){sx.strokeStyle=c;sx.lineWidth=w;sx.shadowColor=c;sx.shadowBlur=b;}
 function drawSim(st,t){
   sx.setTransform(1,0,0,1,0,0);sx.fillStyle="#05060B";sx.fillRect(0,0,1080,1920);sx.shadowBlur=0;
   STARS.forEach(([x,y,s,p])=>{sx.globalAlpha=.25+.35*Math.sin(t*1.3+p*9)**2;sx.fillStyle="#fff";sx.fillRect(x,y,s,s);});sx.globalAlpha=1;
-  if(A.sim!=="pend"&&A.sim!=="galton"){glowStroke("#fff",7,26);sx.beginPath();sx.arc(C[0],C[1],R+4,0,Math.PI*2);sx.stroke();}
+  if(A.sim==="lines"||A.sim==="grow"){glowStroke("#fff",7,26);sx.beginPath();sx.arc(C[0],C[1],R+4,0,Math.PI*2);sx.stroke();}
   if(A.sim==="lines"){st.forEach(b=>{if(!b.an.length)return;glowStroke(b.c,1.8,8);sx.globalAlpha=.9;sx.beginPath();b.an.forEach(([ax,ay])=>{sx.moveTo(ax,ay);sx.lineTo(b.x,b.y);});sx.stroke();sx.globalAlpha=1;});
     st.forEach(b=>{if(b.alive){sx.shadowColor=b.c;sx.shadowBlur=30;sx.fillStyle=b.c;sx.beginPath();sx.arc(b.x,b.y,24,0,Math.PI*2);sx.fill();sx.shadowBlur=0;sx.strokeStyle="#fff";sx.lineWidth=5;sx.stroke();return;}
       /* ausgeschieden: Ball platzt (Ring + Funken) */
@@ -56,6 +59,25 @@ function drawSim(st,t){
     /* Punktestand unten: Zahl der Linien, Ausgeschiedene durchgestrichen */
     st.forEach((b,i)=>{const x=165+i*150,y=1600;sx.globalAlpha=b.alive?1:.3;sx.fillStyle=b.c;sx.shadowColor=b.c;sx.shadowBlur=b.alive?18:0;sx.beginPath();sx.arc(x-34,y-14,14,0,Math.PI*2);sx.fill();sx.shadowBlur=0;
       sx.fillStyle="#fff";sx.font="800 46px Inter";sx.textAlign="left";sx.fillText(b.alive?String(b.an.length):"✕",x-12,y+2);sx.globalAlpha=1;});}
+  if(A.sim==="melody"){const hue=m=>((m-55)*23+180)%360;
+    /* Spur als Kette aus Kreisen */
+    const f0=Math.round(t*FPS);for(let q=Math.max(0,f0-34);q<=f0;q+=2){const p=FR[Math.min(q,FR.length-1)],u=1-(f0-q)/34;sx.globalAlpha=.15+.6*u;sx.strokeStyle="#fff";sx.lineWidth=3;sx.fillStyle="#05060B";sx.beginPath();sx.arc(p.x,p.y,22,0,Math.PI*2);sx.fill();sx.stroke();}
+    sx.globalAlpha=1;
+    window.MBL.forEach(b=>{if(t<b.t)return;const k=t-b.t,fl=Math.exp(-k*5),c=`hsl(${hue(b.m)},100%,${(58+30*fl).toFixed(0)}%)`;const s=1+.5*fl;
+      sx.shadowColor=c;sx.shadowBlur=20+40*fl;sx.fillStyle=c;sx.beginPath();sx.roundRect(b.x-b.w*s/2,b.y-b.h*s/2,b.w*s,b.h*s,8);sx.fill();
+      if(k<.5){sx.globalAlpha=1-k/.5;sx.strokeStyle=c;sx.lineWidth=4;sx.beginPath();sx.arc(b.x,b.y,20+160*k,0,Math.PI*2);sx.stroke();sx.globalAlpha=1;}});
+    sx.shadowBlur=0;const st2=st;const last=window.MBL.filter(b=>b.t<=t).pop();const c=last?`hsl(${hue(last.m)},100%,70%)`:"#fff";
+    sx.shadowColor=c;sx.shadowBlur=40;sx.fillStyle="#fff";sx.beginPath();sx.arc(st2.x,st2.y,22,0,Math.PI*2);sx.fill();sx.shadowBlur=0;}
+  if(A.sim==="rings"){const gap=window.RGAP,n=st.rings.length;
+    st.rings.forEach((rg,i)=>{const c=`hsl(${(i*42+190)%360},100%,62%)`;
+      if(rg.alive){glowStroke(c,9,24);sx.beginPath();sx.arc(C[0],C[1],rg.rad,rg.a+gap/2,rg.a+Math.PI*2-gap/2);sx.stroke();sx.shadowBlur=0;return;}
+      /* zerbrochen: Bogenstücke fliegen nach außen und verblassen */
+      const k=(t-rg.tBreak)/1.1;if(k>1)return;sx.globalAlpha=1-k;const seg=14;
+      for(let q=0;q<seg;q++){const a0=rg.a+gap/2+(Math.PI*2-gap)*q/seg,a1=a0+(Math.PI*2-gap)/seg*.75,am=(a0+a1)/2,dd=rg.rad+260*eOut(k)*(.6+.4*hsh(q+i*31));
+        glowStroke(c,9*(1-k)+1,20);sx.beginPath();sx.arc(C[0]+Math.cos(am)*(dd-rg.rad),C[1]+Math.sin(am)*(dd-rg.rad),rg.rad,a0,a1);sx.stroke();}
+      sx.globalAlpha=1;sx.shadowBlur=0;});
+    const c=`hsl(${(st.lvl*42+190)%360},100%,70%)`;sx.shadowColor=c;sx.shadowBlur=40;sx.fillStyle="#fff";sx.beginPath();sx.arc(st.x,st.y,20,0,Math.PI*2);sx.fill();sx.shadowBlur=0;
+    sx.fillStyle="#fff";sx.font="800 54px Inter";sx.textAlign="center";sx.fillText(`${st.lvl} / ${n}`,540,1600);}
   if(A.sim==="grow"){st.trail.forEach(([x,y,r,h],i)=>{sx.strokeStyle=`hsla(${h},100%,62%,${(.25+.75*i/st.trail.length).toFixed(3)})`;sx.lineWidth=2.2;sx.beginPath();sx.arc(x,y,r,0,Math.PI*2);sx.stroke();});
     sx.shadowColor=`hsl(${st.h},100%,60%)`;sx.shadowBlur=40;sx.fillStyle=`hsl(${st.h},100%,60%)`;sx.beginPath();sx.arc(st.x,st.y,st.r,0,Math.PI*2);sx.fill();sx.shadowBlur=0;sx.strokeStyle="#fff";sx.lineWidth=5;sx.stroke();
     sx.fillStyle="#fff";sx.font="800 54px Inter";sx.textAlign="center";sx.fillText(Math.round(st.r/R*100)+"%",540,1600);}
@@ -72,7 +94,6 @@ function drawSim(st,t){
     st.balls.forEach(([x,y,bin])=>{const c=`hsl(${(bin/rows*280+190)%360},100%,62%)`;sx.fillStyle=c;sx.beginPath();sx.arc(x,y,6,0,Math.PI*2);sx.fill();});}
 }
 /* ---------- Bild zusammensetzen: Kamera, Pause-Effekte, Text ---------- */
-const hsh=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s);};
 function seek(t){
   const paused=t>=TP,k=Math.max(0,t-TP),f=Math.min(FR.length-1,Math.round(Math.min(t,TP)*FPS));
   drawSim(FR[f],Math.min(t,TP));

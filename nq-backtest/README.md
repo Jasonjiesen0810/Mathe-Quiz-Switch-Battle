@@ -34,3 +34,9 @@ Sechs Intraday-Strategien mit festen Regeln, entwickelt nur auf 2015 bis 2022. D
 Ergebnis: keine besteht. `noise_area` verfehlt sie knapp (t = 2,36; 7 von 8 Jahren positiv).
 Der Zeitraum 2023 bis 2025 wurde für diese Strategien nicht angesehen.
 `robustness.py` prüft die Stabilität von `noise_area`, ebenfalls nur bis 2022.
+
+## Letzter Monat (`recent.py`, Gegenprobe `replicate.py`)
+
+`noise_area` mit unveränderten Regeln vom 12.11. bis 11.12.2026 auf dem CFD NAS100 statt auf NQ.
+17 Trades, +1.653 $ je MNQ nach Kosten; ohne den 20.11. wären es -148 $. Ein Monat ist kein Beleg.
+Lücken in den Daten: 26. und 27.11. (Feiertag, verkürzt) entfallen, der 30.11. stammt aus der zweiten Quelle.

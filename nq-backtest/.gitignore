@@ -1,3 +1,5 @@
 data/
 __pycache__/
 .pytest_cache/
+data_oanda/
+data_mt5/

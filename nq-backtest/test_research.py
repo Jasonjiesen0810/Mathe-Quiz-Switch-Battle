@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from stops import noise_area_stop
 from research import N, STRATEGIES, Data, bracket, frame
 
 
@@ -13,10 +14,13 @@ def fake(days=40, seed=0):
                 np.minimum(o, c) - 1, c, rng.integers(50, 500, (days, N)).astype(float))
 
 
-@pytest.mark.parametrize("name", STRATEGIES)
+ALL = STRATEGIES | {"noise_area_stop": lambda D: noise_area_stop(D, 0.15)}
+
+
+@pytest.mark.parametrize("name", ALL)
 def test_no_lookahead(name):
     """Ändert man alles ab Minute `cut` des letzten Tages, bleiben frühere Einstiege gleich."""
-    f = STRATEGIES[name]
+    f = ALL[name]
     for seed in range(8):
         A, cut = fake(seed=seed), 200
         o, h, l, c, v = (x.copy() for x in (A.o, A.h, A.l, A.c, A.v))

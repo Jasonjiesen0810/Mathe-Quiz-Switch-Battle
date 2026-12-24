@@ -1,0 +1,112 @@
+//@version=6
+// Noise Area für NQ/MNQ nach Zarattini, Aziz, Barbon (2024), plus fester Stop-Loss.
+// NUR 30-MINUTEN-CHART. Für das Demokonto gedacht, kein nachgewiesener Vorteil.
+strategy("Noise Area MNQ (Demo)", overlay = true, initial_capital = 50000, default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.cash_per_contract, commission_value = 0.75, slippage = 2, margin_long = 0, margin_short = 0)
+
+int    LEN      = 14
+int    SLOTS    = 13
+string NY       = "America/New_York"
+float  stopK    = input.float(0.15, "Stop-Abstand (Anteil der Ø-Tagesspanne)", minval = 0.05, step = 0.05)
+bool   byRisk   = input.bool(false, "Stückzahl nach Risiko berechnen")
+float  maxRisk  = input.float(250, "Max. Risiko pro Trade ($)", minval = 1)
+
+if timeframe.period != "30"
+    runtime.error("Bitte den 30-Minuten-Chart einstellen.")
+
+int mo  = month(time, NY)
+int dom = dayofmonth(time, NY)
+int dow = dayofweek(time, NY)
+int mins = hour(time, NY) * 60 + minute(time, NY)
+
+// US-Feiertage und verkürzte Tage: kein Handel, zählt nicht in die Durchschnitte
+bool mon = dow == dayofweek.monday
+bool fri = dow == dayofweek.friday
+bool holiday = (mo == 1 and dom == 1) or (mo == 1 and mon and dom >= 15 and dom <= 21) or (mo == 2 and mon and dom >= 15 and dom <= 21) or (mo == 5 and mon and dom >= 25) or (mo == 6 and (dom == 19 or (mon and dom == 20) or (fri and dom == 18))) or (mo == 7 and (dom == 4 or dom == 3 or (mon and dom == 5))) or (mo == 9 and mon and dom <= 7) or (mo == 11 and dow == dayofweek.thursday and dom >= 22 and dom <= 28) or (mo == 11 and fri and dom >= 23 and dom <= 29) or (mo == 12 and (dom == 24 or dom == 25 or (mon and dom == 26)))
+bool rth = mins >= 570 and mins < 960 and dow != dayofweek.saturday and dow != dayofweek.sunday and not holiday
+int  slot = rth ? int((mins - 570) / 30) : -1
+
+var array<float> moves  = array.new_float(0)   // 13 Werte je Tag, letzte 14 volle Tage
+var array<float> ranges = array.new_float(0)
+var array<float> today  = array.new_float(0)
+var float prevClose = na
+var float dayOpen   = na
+var float dayHigh   = na
+var float dayLow    = na
+var float pv        = 0.0
+var float vol       = 0.0
+var float stopLine  = na
+
+if slot == 0
+    dayOpen := open
+    dayHigh := high
+    dayLow  := low
+    pv  := 0.0
+    vol := 0.0
+    array.clear(today)
+
+float vwapDay = na
+float upper = na
+float lower = na
+float dist  = na
+bool ready = array.size(ranges) == LEN and not na(prevClose)
+
+if slot >= 0 and not na(dayOpen)
+    dayHigh := math.max(dayHigh, high)
+    dayLow  := math.min(dayLow, low)
+    pv  := pv + hlc3 * volume
+    vol := vol + volume
+    vwapDay := vol > 0 ? pv / vol : hlc3
+    array.push(today, math.abs(close / dayOpen - 1))
+    if ready
+        float sum = 0.0
+        for d = 0 to LEN - 1
+            sum := sum + array.get(moves, d * SLOTS + slot)
+        float sigma = sum / LEN
+        upper := math.max(dayOpen, prevClose) * (1 + sigma)
+        lower := math.min(dayOpen, prevClose) * (1 - sigma)
+        dist  := array.avg(ranges) * stopK
+
+int qty = byRisk and not na(dist) ? int(math.floor(maxRisk / (dist * syminfo.pointvalue))) : 1
+int pos = strategy.position_size > 0 ? 1 : strategy.position_size < 0 ? -1 : 0
+int want = pos
+
+// Prüfung zum Schluss jeder 30-Minuten-Kerze, Ausführung zur Eröffnung der nächsten
+if ready and slot >= 0 and slot < SLOTS - 1 and not na(upper)
+    want := close > math.max(upper, vwapDay) ? 1 : close < math.min(lower, vwapDay) ? -1 : 0
+    if want != pos
+        stopLine := want == 0 ? na : math.round_to_mintick(close - want * dist)
+        if want == 0 or qty < 1
+            strategy.close_all(comment = "Linie")
+        else if want == 1
+            strategy.entry("Long", strategy.long, qty = qty)
+            strategy.exit("SL Long", from_entry = "Long", stop = stopLine)
+        else
+            strategy.entry("Short", strategy.short, qty = qty)
+            strategy.exit("SL Short", from_entry = "Short", stop = stopLine)
+        if want != 0
+            string side = want == 1 ? "LONG" : "SHORT"
+            string txt = qty < 1 ? side + ": kein Trade, Risiko zu groß" : side + " " + str.tostring(qty) + "x\nStop " + str.tostring(stopLine, format.mintick) + "\nRisiko ca. " + str.tostring(dist * syminfo.pointvalue * qty, "#") + " $"
+            label.new(bar_index, want == 1 ? low : high, txt, style = want == 1 ? label.style_label_up : label.style_label_down, color = want == 1 ? color.green : color.red, textcolor = color.white, size = size.small)
+            alert(txt, alert.freq_once_per_bar_close)
+        else
+            alert("Position schließen", alert.freq_once_per_bar_close)
+
+// 16:00 Uhr New York: alles schließen und den Tag speichern
+if slot == SLOTS - 1
+    strategy.close_all(comment = "16:00", immediately = true)
+    if array.size(today) == SLOTS
+        for i = 0 to SLOTS - 1
+            array.push(moves, array.get(today, i))
+        array.push(ranges, dayHigh - dayLow)
+        if array.size(ranges) > LEN
+            array.shift(ranges)
+            for i = 0 to SLOTS - 1
+                array.shift(moves)
+        prevClose := close
+else if slot < 0 and strategy.position_size != 0
+    strategy.close_all(comment = "Sicherheit")
+
+plot(upper, "Zone oben", color = color.new(color.gray, 20), style = plot.style_linebr)
+plot(lower, "Zone unten", color = color.new(color.gray, 20), style = plot.style_linebr)
+plot(vwapDay, "VWAP", color = color.orange, style = plot.style_linebr)
+plot(strategy.position_size != 0 ? stopLine : na, "Stop", color = color.red, style = plot.style_linebr)

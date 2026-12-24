@@ -26,3 +26,11 @@ Höchstens ein Long und ein Short pro Tag, nie gleichzeitig.
 
 Alle Parameter stehen in `Params` in `strategy.py`. Wer viele Varianten testet und die beste
 nimmt, betreibt Overfitting.
+
+## Strategievergleich (`research.py`)
+
+Sechs Intraday-Strategien mit festen Regeln, entwickelt nur auf 2015 bis 2022. Die Hürde
+(t-Wert >= 2,4 nach Kosten und mindestens 6 von 8 Jahren positiv) stand vor dem ersten Lauf fest.
+Ergebnis: keine besteht. `noise_area` verfehlt sie knapp (t = 2,36; 7 von 8 Jahren positiv).
+Der Zeitraum 2023 bis 2025 wurde für diese Strategien nicht angesehen.
+`robustness.py` prüft die Stabilität von `noise_area`, ebenfalls nur bis 2022.

@@ -49,6 +49,16 @@ V={
   I(s=4,type="figure",pose="stand"),I(s=4,type="icons",items=[["page",12,"PAGE"],["run",14,"WORKOUT"],["arrow",17,"HONEST DAY"]]),
   I(s=5,type="figure",pose="stand"),I(s=5,type="pills",items=[["HE COULDN'T HEAR",6],["YOU CAN SEE",16,"hot"]]),
   I(s=6,type="figure",pose="walk")]),
+57:dict(sim="grow",seed=57,gr=1.12,tp=8.82,hook="WIRD ER ES FÜLLEN?",name="lili-hater",bold=1,hair=1,inter="el_inter",mot="el_mot",
+  red=["kleiner","falsch","zweifel","bildschirm"],serif=["größer","lili","aufprall","gym","training","erfolg","profilbild","rolle","widerstand","stärker"],scenes=[
+  I(s=0,type="figure",pose="stand"),I(s=0,type="icons",items=[["arrow",4,"GRÖSSER"]]),
+  I(s=1,type="figure",pose="stand"),I(s=1,type="icons",items=[["chat",9,"HATE"]]),
+  I(s=2,type="figure",pose="stand"),I(s=2,type="icons",items=[["dumbbell",3,"GYM"],["bed",7,"SIE SCHLAFEN"],["phone",15,"KOMMENTAR"]]),
+  I(s=3,type="figure",pose="stand"),I(s=3,type="icons",items=[["noface",4,"WER?"]],x=760,y=700,scale=1),I(s=3,type="pills",items=[["KEIN ZIEL",13],["KEIN ERFOLG",15],["KEIN BILD",17,"hot"]],x=760,y=1000),
+  I(s=4,type="figure",pose="droop"),I(s=4,type="cards",items=[["KOMMENTAR","ZWEIFEL",4,"dark"],["ZWEIFEL","KEIN GYM",10],["FREMDE","DEIN LEBEN",17,"dark"]]),
+  I(s=5,type="figure",pose="stand"),I(s=5,type="icons",items=[["dumbbell",5,"WIDERSTAND"],["arrow",16,"STÄRKER"]]),
+  I(s=6,type="figure",pose="stand"),I(s=6,type="icons",items=[["people",6,"NEBEN DIR"],["phone",12,"BILDSCHIRM"]]),
+  I(s=7,type="figure",pose="walk")]),
 }
 bro=json.load(open("materials/voice/bro/bro_fast_words.json"))
 for n in map(int,sys.argv[1:]):
@@ -69,8 +79,8 @@ for n in map(int,sys.argv[1:]):
   MP=[min(mw,key=lambda w:abs(w[1]-x))[1] for x in mp["parts"]];MP[0]=0.0
   open(f"{d}/mot_words.js","w").write("window.WORDS="+json.dumps(mw)+";window.MP="+json.dumps(MP)+";")
   D2=round(mp["dur"]+.8,2)
-  spec=dict(dur=D2,seed=600+n,card=None,calm=1,bold=v.get("bold",0),red=v["red"],serif=v["serif"],shout=[],scenes=v["scenes"],sfx=[])
-  open(f"drafts/{n}b_motivation.html","w").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{n} motivation</title></head><body>\n<script src="{n}_vo/mot_words.js"></script>\n<script>window.SPEC={json.dumps(spec,ensure_ascii=False)};</script>\n<script src="lib/roast.js"></script>\n<script src="lib/core.js"></script>\n</body></html>\n')
+  spec=dict(dur=D2,seed=600+n,card=None,calm=1,bold=v.get("bold",0),red=v["red"],serif=v["serif"],shout=[],scenes=v["scenes"],sfx=[],hair=v.get("hair",0))
+  open(f"drafts/{n}b_motivation.html","w").write(f'<!doctype html><html lang="{"de" if n==57 else "en"}"><head><meta charset="utf-8"><title>{n} motivation</title></head><body>\n<script src="{n}_vo/mot_words.js"></script>\n<script>window.SPEC={json.dumps(spec,ensure_ascii=False)};</script>\n<script src="lib/roast.js"></script>\n<script src="lib/core.js"></script>\n</body></html>\n')
   cfg=dict(nr=n,name=v["name"],part1_html=f"drafts/{n}a_satisfy.html",part2_html=f"drafts/{n}b_motivation.html",part1_dur=D1,part2_dur=D2,
     voice1=f"{d}/bro.wav",voice1_at=TP+vs,voice2=f"{md}/voice.wav",voice2_at=0.0,
     sfx1=[] if CUT=="black" else [[TP,"scratch",0.7],[TP,"impact",0.6]],music="s14_eye_of_ra.mp3",music_offset=DROP-.05,music_vol=0.5,music_from=0.0,bed1=f"{d}/bed.wav",bed1_gain=.9)

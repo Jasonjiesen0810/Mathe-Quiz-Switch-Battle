@@ -144,7 +144,7 @@ function makeFig(parent){
   const legB=limb(),armB=limb();
   const torsoO=mk("polyline",{}),torsoF=mk("polyline",{}),torsoS=mk("polyline",{opacity:.18});
   const neckL=mk("line",{});
-  const head=el("circle",{r:36},g);const headHi=el("circle",{r:12,fill:"#fff",opacity:.55},g);
+  const hair=el("path",{opacity:0},g);const head=el("circle",{r:36},g);const headHi=el("circle",{r:12,fill:"#fff",opacity:.55},g);
   const legF=limb(),armF=limb();
   const feet=[0,1].map(()=>el("path",{},g)),hands=[0,1].map(()=>el("circle",{},g));
   const F={g,head,shadow,hand:[0,0]};
@@ -192,6 +192,9 @@ function makeFig(parent){
       feet[i].setAttribute("d",`M${fx-8*s*face},${fy-9*s} L${fx+L2*.7},${fy-9*s} Q${fx+L2},${fy-9*s} ${fx+L2},${fy} Q${fx+L2},${fy+8*s} ${fx+L2*.7},${fy+8*s} L${fx-8*s*face},${fy+8*s} Q${fx-14*s*face},${fy} ${fx-8*s*face},${fy-9*s} Z`);
       feet[i].setAttribute("fill",c);feet[i].setAttribute("stroke",rim);feet[i].setAttribute("stroke-width",3*s);});
     [[aL[2],back],[aR[2],col]].forEach(([p,c],i)=>{hands[i].setAttribute("cx",p[0]);hands[i].setAttribute("cy",p[1]);hands[i].setAttribute("r",(15*s).toFixed(1));hands[i].setAttribute("fill",c);hands[i].setAttribute("stroke",rim);hands[i].setAttribute("stroke-width",3*s);});
+    if(o.hair??(window.SPEC&&window.SPEC.hair)){const bx=hx-face*30*s,by=hy-24*s,sw=Math.sin((o.ph||0)*.9+(o.t||0)*2)*8*s;
+      hair.setAttribute("d",`M${hx-face*8*s},${hy-34*s} Q${bx-face*20*s},${by-14*s} ${bx-face*26*s},${by+8*s} Q${bx-face*44*s+sw},${by+44*s} ${bx-face*30*s+sw},${by+78*s} Q${bx-face*10*s},${by+40*s} ${bx},${by+14*s} Z`);
+      hair.setAttribute("fill",col);hair.setAttribute("stroke",rim);hair.setAttribute("stroke-width",3*s);hair.setAttribute("opacity",1);}
     head.setAttribute("cx",hx);head.setAttribute("cy",hy);head.setAttribute("r",36*s);
     head.setAttribute("fill",o.blush?mixHex(col,"#FF6B5E",o.blush*.75):(col===C.white?"url(#headShade)":col));head.setAttribute("stroke",rim);head.setAttribute("stroke-width",4*s);
     headHi.setAttribute("cx",hx-12*s*face);headHi.setAttribute("cy",hy-14*s);headHi.setAttribute("r",9*s);headHi.setAttribute("opacity",col===C.white?.0:.25);

@@ -35,20 +35,25 @@ const ICON={
  bed:'<path d="M-100,60 V-50 M-100,20 H100 V60 M-100,-5 H100"/><rect x="-85" y="-35" width="50" height="28" rx="12"/>',
  mirror:'<ellipse cx="0" cy="-10" rx="70" ry="95"/><path d="M-30,-60 L-5,-85 M-35,-25 L20,-80" stroke-width="5"/><path d="M0,85 V110 M-40,110 H40"/>',
  trophy:'<path d="M-55,-80 H55 V-20 Q55,40 0,40 Q-55,40 -55,-20 Z M-55,-60 H-85 Q-85,-10 -50,0 M55,-60 H85 Q85,-10 50,0 M0,40 V80 M-40,90 H40"/>',
+ dumbbell:'<path d="M-70,0 H70" stroke-width="14"/><rect x="-100" y="-55" width="30" height="110" rx="8"/><rect x="70" y="-55" width="30" height="110" rx="8"/><path d="M-118,-30 V30 M118,-30 V30"/>',
+ chat:'<path d="M-90,-70 H90 Q105,-70 105,-55 V30 Q105,45 90,45 H-20 L-60,85 V45 H-90 Q-105,45 -105,30 V-55 Q-105,-70 -90,-70 Z"/><path d="M-60,-25 H60 M-60,10 H20" stroke-width="6"/>',
+ noface:'<circle cx="0" cy="0" r="90"/><circle cx="0" cy="-25" r="30"/><path d="M-55,62 Q0,5 55,62"/><text x="0" y="-12" text-anchor="middle" fill="#fff" stroke="none" font-family="Inter" font-weight="900" font-size="40">?</text>',
+ heart:'<path d="M0,80 C-120,0 -90,-90 -35,-80 Q-10,-75 0,-45 Q10,-75 35,-80 C90,-90 120,0 0,80 Z"/>',
+ people:'<circle cx="-45" cy="-40" r="26"/><circle cx="45" cy="-40" r="26"/><path d="M-90,70 Q-90,0 -45,0 Q0,0 0,70 M0,70 Q0,0 45,0 Q90,0 90,70"/>',
  seed:'<path d="M0,90 V-10 M0,20 Q-60,10 -70,-50 Q-10,-40 0,20 M0,-10 Q50,-20 60,-80 Q5,-70 0,-10"/><path d="M-60,90 H60"/>'};
 const SP=window.SPEC,W=window.WORDS,MP=window.MP;
 const CARDN=SP.echo?SP.echo.n:SP.cardWords;                        // so viele Wörter gehören zur Karte
 /* Satzteile bilden */
 const phrases=[];let cur=[];
-const NRM=x=>x.toLowerCase().replace(/[^a-z0-9']/g,"");if(SP.bold){SP.red=(SP.red||[]).map(NRM);SP.serif=(SP.serif||[]).map(NRM);}
-const KEYW=w=>{const k=w[0].toLowerCase().replace(/[^a-z0-9']/g,"");return SP.bold&&((SP.red||[]).includes(k)||(SP.serif||[]).includes(k));};
+const NRM=x=>x.toLowerCase().replace(/[^a-z0-9'äöüß]/g,"");if(SP.bold){SP.red=(SP.red||[]).map(NRM);SP.serif=(SP.serif||[]).map(NRM);}
+const KEYW=w=>{const k=w[0].toLowerCase().replace(/[^a-z0-9'äöüß]/g,"");return SP.bold&&((SP.red||[]).includes(k)||(SP.serif||[]).includes(k));};
 W.slice(CARDN).forEach((w,i)=>{cur.push(w);if(/[.!?,]$/.test(w[0])||cur.length>=4||KEYW(w)){phrases.push(cur);cur=[];}});
 if(cur.length)phrases.push(cur);
 const NOCARD=!SP.card;const HEADS=NOCARD?[]:[{a:MP[0]-.05,b:MP[1]-.12,top:700,lines:SP.card.lines}];
 phrases.forEach((p,i)=>{const nx2=phrases[i+2];const a=p[0][1]-.06;const b=nx2?nx2[0][1]-.1:SP.dur-.4;
-  const toks=p.map(w=>{const k=w[0].toLowerCase().replace(/[^a-z0-9']/g,"");return (SP.red||[]).includes(k)?{t:w[0],red:1}:(SP.serif||[]).includes(k)?{t:w[0],gold:1}:w[0];});
+  const toks=p.map(w=>{const k=w[0].toLowerCase().replace(/[^a-z0-9'äöüß]/g,"");return (SP.red||[]).includes(k)?{t:w[0],red:1}:(SP.serif||[]).includes(k)?{t:w[0],gold:1}:w[0];});
   if(SP.bold){/* Stil wie Referenz: kleine Vorzeile + riesiges Schlüsselwort mit rotem Versatzschatten */
-    const last=p[p.length-1];const isKey=KEYW(last);const k=last[0].toLowerCase().replace(/[^a-z0-9']/g,"");
+    const last=p[p.length-1];const isKey=KEYW(last);const k=last[0].toLowerCase().replace(/[^a-z0-9'äöüß]/g,"");
     const small=(isKey?p.slice(0,-1):p).map(w=>({t:w[0],sm:1}));
     const ln=[];if(small.length)ln.push(small);if(isKey)ln.push([{t:last[0].toUpperCase(),big:1,red:(SP.red||[]).includes(k)?1:0,fs:Math.min(176,Math.round(1320/Math.max(4,last[0].length)))}]);
     HEADS.push({a:(NOCARD&&!SP.echo&&i===0)?-1:a,b:phrases[i+1]?phrases[i+1][0][1]-.12:b,top:SP.headTop??250,lines:ln,ph:1});}

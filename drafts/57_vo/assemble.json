@@ -1,0 +1,30 @@
+{
+ "nr": 57,
+ "name": "lili-hater",
+ "part1_html": "drafts/57a_satisfy.html",
+ "part2_html": "drafts/57b_motivation.html",
+ "part1_dur": 12.5,
+ "part2_dur": 63.1,
+ "voice1": "drafts/57_vo/bro.wav",
+ "voice1_at": 8.85,
+ "voice2": "drafts/57_vo/el_mot/voice.wav",
+ "voice2_at": 0.0,
+ "sfx1": [
+  [
+   8.82,
+   "scratch",
+   0.7
+  ],
+  [
+   8.82,
+   "impact",
+   0.6
+  ]
+ ],
+ "music": "s14_eye_of_ra.mp3",
+ "music_offset": 52.95,
+ "music_vol": 0.5,
+ "music_from": 0.0,
+ "bed1": "drafts/57_vo/bed.wav",
+ "bed1_gain": 0.9
+}

@@ -1,0 +1,12 @@
+{
+ "voice": "SOYHLrjzK2X1ezoPC6cr",
+ "model": "eleven_v3",
+ "tempo": 1.0,
+ "parts": [
+  "[softly] Hey Lili. Ich weiß, gerade ist es schwer.",
+  "Aber ein paar Kommentare entscheiden nicht, wer du bist.",
+  "[warmly] Du bist eine richtig gute Freundin. Immer da, wenn man dich braucht.",
+  "Und im Gym zeigst du jeden Tag deine Stärke.",
+  "[warmly] Kopf hoch, Lili. Du bist nicht allein."
+ ]
+}
